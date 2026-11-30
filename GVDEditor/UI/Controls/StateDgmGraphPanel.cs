@@ -63,10 +63,21 @@ internal sealed class StateDgmGraphPanel : Control
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public ControlsColorScheme? Scheme { get; set; }
     
-    /// <summary>Dark theme for scroll bars.</summary>
+    /// <summary>Tmave posuvniky; zmena za behu (schema podla rezimu Windows) ich hned prefarbi.</summary>
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public bool DarkScrollBar { get; set; }
+    public bool DarkScrollBar
+    {
+        get => _darkScrollBar;
+        set
+        {
+            _darkScrollBar = value;
+            if (IsHandleCreated)
+                ApplyScrollBarTheme();
+        }
+    }
+
+    private bool _darkScrollBar;
 
     /// <summary>Nastavi zobrazenu kategoriu (null = prazdny graf) a vybrany stav.</summary>
     public void ShowCategory(StateDgmDiagram? diagram, StateDgmCategory? category, StateDgmState? selected)
@@ -279,10 +290,14 @@ internal sealed class StateDgmGraphPanel : Control
     {
         base.OnHandleCreated(e);
         if (DarkScrollBar)
-        {
-            _vScroll.SetTheme(WindowsTheme.DarkExplorer);
-            _hScroll.SetTheme(WindowsTheme.DarkExplorer);
-        }
+            ApplyScrollBarTheme();
+    }
+
+    private void ApplyScrollBarTheme()
+    {
+        var theme = DarkScrollBar ? WindowsTheme.DarkExplorer : WindowsTheme.Default;
+        _vScroll.SetTheme(theme);
+        _hScroll.SetTheme(theme);
     }
 
     #region Kreslenie

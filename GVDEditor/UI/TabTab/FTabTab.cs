@@ -100,6 +100,7 @@ internal partial class FTabTab : Form
             ValidateDocument();
         };
         Disposed += (_, _) => _validateTimer.Dispose();
+        this.WhenThemeChanged(ApplyEditorTheme);
         _sc.DwellStart += sc_DwellStart;
         _sc.DwellEnd += (_, _) => _sc.CallTipCancel();
 
@@ -118,6 +119,41 @@ internal partial class FTabTab : Form
     {
         lbTabTabs.Font = _ctx.Config.Fonts.Menus;
 
+        ApplyEditorTheme();
+
+        // Scintilla 5: SCI_SETILEXER s NULL = ziadny lexer, stylovanie robi kontajner (StyleNeeded).
+        // sc.Lexer = Lexer.Container v Scintilla.NET 5.3 vyhodi "No lexer name was found".
+        _sc.DirectMessage(SCI_SETILEXER, IntPtr.Zero, IntPtr.Zero);
+
+        //highlight active braces
+        _sc.IndentationGuides = IndentView.LookBoth;
+
+        _sc.Indicators[IndicatorError].Style = IndicatorStyle.Squiggle;
+        _sc.Indicators[IndicatorError].ForeColor = Color.Red;
+        _sc.Indicators[IndicatorWarning].Style = IndicatorStyle.Squiggle;
+        _sc.Indicators[IndicatorWarning].ForeColor = Color.DarkOrange;
+        _sc.Indicators[IndicatorInfo].Style = IndicatorStyle.Dots;
+        _sc.Indicators[IndicatorInfo].ForeColor = Color.Gray;
+        _sc.Indicators[IndicatorGoTo].Style = IndicatorStyle.RoundBox;
+        _sc.Indicators[IndicatorGoTo].ForeColor = Color.Gold;
+        _sc.Indicators[IndicatorGoTo].Alpha = 70;
+        _sc.Indicators[IndicatorGoTo].OutlineAlpha = 160;
+        _sc.Indicators[IndicatorGoTo].Under = true;
+        _sc.MouseDwellTime = 500;
+
+        if (_selectedTab is not null)
+            for (var i = 0; i < _documents.Count; i++)
+                if (_documents[i].TabTab == _selectedTab)
+                    lbTabTabs.SelectedIndex = i;
+
+        ValidateDocument();
+    }
+
+    /// <summary>
+    /// Farby editora, zoznamu problemov a doplnania podla schemy - pri otvoreni aj po zmene schemy za behu.
+    /// </summary>
+    private void ApplyEditorTheme()
+    {
         var editorFont = _ctx.Config.Fonts.EditorFont;
         _sc.StyleResetDefault();
         _sc.Styles[Style.Default].Font = editorFont.Name;
@@ -136,11 +172,10 @@ internal partial class FTabTab : Form
 
         scText.ApplyBorder(_ctx.UsingStyle);
 
-        if (_ctx.UsingStyle.DarkScrollBar)
-        {
-            scText.VScrollBarControl.SetTheme(WindowsTheme.DarkExplorer);
-            scText.HScrollBarControl.SetTheme(WindowsTheme.DarkExplorer);
-        }
+        // aj spat na svetle - schema sa moze zmenit za behu (rezim Windows)
+        var scrollTheme = _ctx.UsingStyle.DarkScrollBar ? WindowsTheme.DarkExplorer : WindowsTheme.Default;
+        scText.VScrollBarControl.SetTheme(scrollTheme);
+        scText.HScrollBarControl.SetTheme(scrollTheme);
 
         this.ApplyThemeAndFonts();
 
@@ -186,13 +221,6 @@ internal partial class FTabTab : Form
         _sc.Styles[TabTabStyle.Constant].ForeColor = _ctx.UsingStyle.TabTabEditorScheme.Constant.ForeColor;
         _sc.Styles[TabTabStyle.Constant].Bold = _ctx.UsingStyle.TabTabEditorScheme.Constant.Bold;
 
-        // Scintilla 5: SCI_SETILEXER s NULL = ziadny lexer, stylovanie robi kontajner (StyleNeeded).
-        // sc.Lexer = Lexer.Container v Scintilla.NET 5.3 vyhodi "No lexer name was found".
-        _sc.DirectMessage(SCI_SETILEXER, IntPtr.Zero, IntPtr.Zero);
-
-        //highlight active braces
-        _sc.IndentationGuides = IndentView.LookBoth;
-
         _sc.Styles[Style.BraceLight].ForeColor = _ctx.UsingStyle.TabTabEditorScheme.SelBraces.ForeColor;
         _sc.Styles[Style.BraceLight].BackColor = _ctx.UsingStyle.TabTabEditorScheme.SelBraces.BackColor;
         _sc.Styles[Style.BraceLight].Bold = _ctx.UsingStyle.TabTabEditorScheme.SelBraces.Bold;
@@ -200,19 +228,6 @@ internal partial class FTabTab : Form
         _sc.Styles[Style.BraceBad].ForeColor = _ctx.UsingStyle.TabTabEditorScheme.SelBraceBad.ForeColor;
         _sc.Styles[Style.BraceBad].BackColor = _ctx.UsingStyle.TabTabEditorScheme.SelBraceBad.BackColor;
         _sc.Styles[Style.BraceBad].Bold = _ctx.UsingStyle.TabTabEditorScheme.SelBraceBad.Bold;
-
-        _sc.Indicators[IndicatorError].Style = IndicatorStyle.Squiggle;
-        _sc.Indicators[IndicatorError].ForeColor = Color.Red;
-        _sc.Indicators[IndicatorWarning].Style = IndicatorStyle.Squiggle;
-        _sc.Indicators[IndicatorWarning].ForeColor = Color.DarkOrange;
-        _sc.Indicators[IndicatorInfo].Style = IndicatorStyle.Dots;
-        _sc.Indicators[IndicatorInfo].ForeColor = Color.Gray;
-        _sc.Indicators[IndicatorGoTo].Style = IndicatorStyle.RoundBox;
-        _sc.Indicators[IndicatorGoTo].ForeColor = Color.Gold;
-        _sc.Indicators[IndicatorGoTo].Alpha = 70;
-        _sc.Indicators[IndicatorGoTo].OutlineAlpha = 160;
-        _sc.Indicators[IndicatorGoTo].Under = true;
-        _sc.MouseDwellTime = 500;
 
         var box = _ctx.UsingStyle.ControlsColorScheme.Box;
         dgvProblems.BackgroundColor = box.BackColor;
@@ -225,13 +240,6 @@ internal partial class FTabTab : Form
             dgvProblems.ColumnHeadersDefaultCellStyle.ForeColor = _ctx.UsingStyle.ControlsColorScheme.Button.ForeColor;
         }
         FormUtils.ChangeColorContextMenu(_ctx.UsingStyle, conMenuProblems);
-
-        if (_selectedTab is not null)
-            for (var i = 0; i < _documents.Count; i++)
-                if (_documents[i].TabTab == _selectedTab)
-                    lbTabTabs.SelectedIndex = i;
-
-        ValidateDocument();
     }
 
     /// <summary>

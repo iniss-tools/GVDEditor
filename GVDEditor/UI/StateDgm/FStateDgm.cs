@@ -43,6 +43,11 @@ public partial class FStateDgm : Form
     private const string IconDeparture = "departure";
     private const string IconPassThrough = "pass-through";
     private const string IconArrival = "arrival";
+
+    // ikony uzlov stromu (kluc obrazka = nazov ikony z banky)
+    private static readonly string[] TreeIcons =
+        [IconFile, IconDesigns, IconTimePoint, IconCategories, IconDeparture, IconPassThrough, IconArrival, IconState, IconDesign];
+
     private const string TAG_TIMEPOINTS = "timepoints";
     private const string TAG_CATEGORIES = "categories";
 
@@ -132,7 +137,7 @@ public partial class FStateDgm : Form
         _timePointEditor = new SdTimePointEditor(_sd);
 
         // kluce obrazkov uzlov su nazvy ikon z banky; strom uz ma farby temy
-        IconImages.Fill(_treeImages, tvNav, [IconFile, IconDesigns, IconTimePoint, IconCategories, IconDeparture, IconPassThrough, IconArrival, IconState, IconDesign]);
+        IconImages.Fill(_treeImages, tvNav, TreeIcons);
         tvNav.ImageList = _treeImages;
 
         foreach (var ed in Editors)
@@ -155,6 +160,19 @@ public partial class FStateDgm : Form
 
         _d = LoadDiagram();
         SetupGraph();
+        this.WhenThemeChanged(ApplySchemeColors);
+    }
+
+    /// <summary>
+    /// Farby, ktore tema okna neprefarbi (text suboru, ikony stromu, graf) - po zmene schemy za behu.
+    /// </summary>
+    private void ApplySchemeColors()
+    {
+        ApplyTextViewTheme();
+        IconImages.Fill(_treeImages, tvNav, TreeIcons);
+        _graph.Scheme = _ctx.UsingStyle.ControlsColorScheme;
+        _graph.DarkScrollBar = _ctx.UsingStyle.DarkScrollBar;
+        _graph.Invalidate();
     }
 
     /// <summary>
@@ -163,36 +181,15 @@ public partial class FStateDgm : Form
     private void SetupTextView()
     {
         const int sciSetilexer = 4033;
-        var style = _ctx.UsingStyle;
         _sc.DirectMessage(sciSetilexer, IntPtr.Zero, IntPtr.Zero);
-        _sc.StyleResetDefault();
-        var editorFont = _ctx.Config.Fonts.EditorFont;
-        _sc.Styles[Style.Default].Font = editorFont.Name;
-        _sc.Styles[Style.Default].SizeF = editorFont.SizeInPoints;
-        _sc.Styles[Style.Default].BackColor = style.ControlsColorScheme.Box.BackColor;
-        _sc.Styles[Style.Default].ForeColor = style.ControlsColorScheme.Box.ForeColor;
-        _sc.StyleClearAll();
-        _sc.Styles[Style.LineNumber].BackColor = style.ControlsColorScheme.Button.BackColor;
-        _sc.Styles[Style.LineNumber].ForeColor = style.ControlsColorScheme.Button.ForeColor;
-        _sc.CaretForeColor = style.ControlsColorScheme.Box.ForeColor;
-        var highlight = style.ControlsColorScheme.Highlight;
-        _sc.SetSelectionBackColor(true, highlight.BackColor);
-        _sc.SetSelectionForeColor(true, highlight.ForeColor);
+        ApplyTextViewTheme();
         _sc.Margins[0].Width = _sc.TextWidth(Style.LineNumber, "99999");
         _sc.Margins[1].Width = 0;
         _sc.WrapMode = WrapMode.None;
         _sc.ReadOnly = true;
-        scText.ApplyBorder(style);
-        if (style.DarkScrollBar)
-        {
-            scText.VScrollBarControl.SetTheme(WindowsTheme.DarkExplorer);
-            scText.HScrollBarControl.SetTheme(WindowsTheme.DarkExplorer);
-        }
 
         // rezim upravy textu: podfarbenie riadka s chybou a lista s tlacidlom Nacitat text
-        var dark = style.ControlsColorScheme.Box.BackColor.GetBrightness() < 0.5f;
         _sc.Markers[ERROR_MARKER].Symbol = MarkerSymbol.Background;
-        _sc.Markers[ERROR_MARKER].SetBackColor(dark ? Color.FromArgb(0x6A, 0x24, 0x24) : Color.FromArgb(0xFF, 0xD0, 0xD0));
         _sc.TextChanged += (_, _) =>
         {
             if (!_rawMode || _settingText) return;
@@ -209,7 +206,37 @@ public partial class FStateDgm : Form
         _rawBar.Items.Add(new ToolStripSeparator());
         _rawBar.Items.Add(_rawInfo);
         tpText.Controls.Add(_rawBar);
-        FormUtils.ChangeStyleOfControls(style, new Control[] { _rawBar });
+        FormUtils.ChangeStyleOfControls(_ctx.UsingStyle, new Control[] { _rawBar });
+    }
+
+    /// <summary>
+    /// Farby zalozky Text podla schemy - pri otvoreni aj po zmene schemy za behu.
+    /// </summary>
+    private void ApplyTextViewTheme()
+    {
+        var style = _ctx.UsingStyle;
+        _sc.StyleResetDefault();
+        var editorFont = _ctx.Config.Fonts.EditorFont;
+        _sc.Styles[Style.Default].Font = editorFont.Name;
+        _sc.Styles[Style.Default].SizeF = editorFont.SizeInPoints;
+        _sc.Styles[Style.Default].BackColor = style.ControlsColorScheme.Box.BackColor;
+        _sc.Styles[Style.Default].ForeColor = style.ControlsColorScheme.Box.ForeColor;
+        _sc.StyleClearAll();
+        _sc.Styles[Style.LineNumber].BackColor = style.ControlsColorScheme.Button.BackColor;
+        _sc.Styles[Style.LineNumber].ForeColor = style.ControlsColorScheme.Button.ForeColor;
+        _sc.CaretForeColor = style.ControlsColorScheme.Box.ForeColor;
+        var highlight = style.ControlsColorScheme.Highlight;
+        _sc.SetSelectionBackColor(true, highlight.BackColor);
+        _sc.SetSelectionForeColor(true, highlight.ForeColor);
+        scText.ApplyBorder(style);
+        // aj spat na svetle - schema sa moze zmenit za behu (rezim Windows)
+        var scrollTheme = style.DarkScrollBar ? WindowsTheme.DarkExplorer : WindowsTheme.Default;
+        scText.VScrollBarControl.SetTheme(scrollTheme);
+        scText.HScrollBarControl.SetTheme(scrollTheme);
+
+        // riadok s chybou v rezime upravy textu
+        var dark = style.ControlsColorScheme.Box.BackColor.GetBrightness() < 0.5f;
+        _sc.Markers[ERROR_MARKER].SetBackColor(dark ? Color.FromArgb(0x6A, 0x24, 0x24) : Color.FromArgb(0xFF, 0xD0, 0xD0));
     }
 
     /// <summary>

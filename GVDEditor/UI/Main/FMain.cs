@@ -121,6 +121,8 @@ internal partial class FMain : ExForm, IAnalyzerHost
         AppRegistry.RegisterJumpList();
         StartMcp();
         AppUpdates.CheckOnStartup(this, _ctx.Config);
+        // schema podla rezimu Windows aj po jeho zmene za behu
+        SystemTheme.Follow(_ctx.Session, this, UpdateMainUI);
 
         var path = Utils.GetProjectPathFromArgs();
         if (path is null && _ctx.Config.Startup == StartupType.LastProject)
