@@ -5,6 +5,7 @@ using ToolsCore;
 using ToolsCore.Iniss.Expressions;
 using ToolsCore.Iniss.StateDgm;
 using ToolsCore.Icons;
+using ToolsCore.Tools;
 
 namespace GVDEditor.UI.Controls;
 
@@ -16,7 +17,7 @@ internal sealed class SdDynamicField : UserControl
     private readonly ExComboBox? _combo;
     private readonly ExNumericUpDown? _number;
     private readonly ExTextBox _expr;
-    private readonly ExButton _fx;
+    private readonly ExpressionButton _fx;
     private bool _isExpr;
     private readonly ErrorProvider _errors = new() { BlinkStyle = ErrorBlinkStyle.NeverBlink };
     private readonly ExprContext _context;
@@ -36,7 +37,7 @@ internal sealed class SdDynamicField : UserControl
         // [ zoznam / cislo / vyraz (jeden z nich viditelny) ][ ƒ ]
         var basic = (Control?)combo ?? number!;
         _expr = new ExTextBox { Visible = false, HintText = Resources.FStateDgm_VyrazTip, Font = editors.ExprFont };
-        _fx = new ExButton { Text = Resources.FStateDgm_Vyraz, Width = 28, Margin = new Padding(3), Font = new Font(Font.FontFamily, Font.Size, FontStyle.Italic | FontStyle.Bold) };
+        _fx = new ExpressionButton { Text = Resources.FStateDgm_Vyraz, Width = 28, Margin = new Padding(3), Font = new Font(Font.FontFamily, Font.Size, FontStyle.Italic | FontStyle.Bold) };
         new ToolTip().SetToolTip(_fx, Resources.FStateDgm_VyrazTip);
 
         var flow = new TableLayoutPanel { ColumnCount = 2, RowCount = 1, Dock = DockStyle.Fill, Margin = new Padding(0) };
@@ -87,9 +88,7 @@ internal sealed class SdDynamicField : UserControl
         var basic = (Control?)_combo ?? _number!;
         basic.Visible = !expr;
         _expr.Visible = expr;
-        var scheme = GlobSettings.UsingStyle.ControlsColorScheme;
-        _fx.BackColor = expr ? scheme.Highlight.BackColor : scheme.Button.BackColor;
-        _fx.ForeColor = expr ? scheme.Highlight.ForeColor : scheme.Button.ForeColor;
+        _fx.Active = expr;
         if (!changed || _loading) return;
 
         if (expr) _expr.Text = BasicText();
@@ -171,5 +170,38 @@ internal sealed class SdDynamicField : UserControl
     {
         var r = _isExpr ? _editors.Check(_expr.Text, _context, false) : null;
         _errors.SetError(_expr, r?.Message ?? "");
+    }
+
+    /// <summary>
+    /// Tlacidlo [ƒ], v rezime vyrazu zvyraznene farbou vyberu. Tema tlacidla by zvyraznenie prepisala farbami tlacidla
+    /// (zobrazenie ineho editora, zmena schemy za behu), preto ho po teme nastavi znova.
+    /// </summary>
+    private sealed class ExpressionButton : ExButton
+    {
+        private bool _active;
+
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool Active
+        {
+            get => _active;
+            set
+            {
+                _active = value;
+                ApplyColors(GlobSettings.UsingStyle.ToExTheme());
+            }
+        }
+
+        public override void ApplyTheme(ExTheme theme)
+        {
+            base.ApplyTheme(theme);
+            ApplyColors(theme);
+        }
+
+        private void ApplyColors(ExTheme theme)
+        {
+            BackColor = _active ? theme.HighlightBackColor : theme.ButtonBackColor;
+            ForeColor = _active ? theme.HighlightForeColor : theme.ButtonForeColor;
+        }
     }
 }
