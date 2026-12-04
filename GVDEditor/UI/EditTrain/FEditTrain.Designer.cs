@@ -179,7 +179,6 @@ namespace GVDEditor.UI.EditTrain
             // bSave
             // 
             resources.ApplyResources(bSave, "bSave");
-            bSave.DefaultStyle = true;
             bSave.Name = "bSave";
             bSave.UseVisualStyleBackColor = true;
             bSave.Click += bSave_Click;

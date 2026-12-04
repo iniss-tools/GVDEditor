@@ -52,7 +52,8 @@ internal partial class FelisStations : Form
         this.ApplyThemeAndFonts();
 
         // systemove kreslenie (svetla tema) farbu textu ignoruje - navrhy by neboli vidno
-        colStation.DefaultStyle = false;
+        if (colStation.Look == ExLook.System)
+            colStation.Look = ExTools.WindowsLook;
 
         _names = unresolvedNames;
         _directory = stations;

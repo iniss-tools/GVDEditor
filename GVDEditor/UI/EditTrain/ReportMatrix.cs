@@ -92,10 +92,12 @@ public sealed class ReportMatrix : UserControl
                 AutoSizeMode = DataGridViewAutoSizeColumnMode.ColumnHeader,
                 MinimumWidth = 60,
                 SortMode = DataGridViewColumnSortMode.NotSortable,
-                DefaultStyle = style.ControlsDefaultStyle
+                Look = style.Look
             };
             if (!style.ControlsDefaultStyle)
             {
+                column.AccentColor = scheme.Accent.BackColor;
+                column.AccentForeColor = scheme.Accent.ForeColor;
                 column.BorderColor = scheme.Border.ForeColor;
                 column.MarkColor = scheme.Mark.ForeColor;
                 column.SquareBackColor = scheme.Panel.BackColor;

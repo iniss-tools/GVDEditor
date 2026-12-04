@@ -51,7 +51,6 @@ namespace GVDEditor.UI.StateDgm
             // bCancel
             //
             resources.ApplyResources(this.bCancel, "bCancel");
-            this.bCancel.DefaultStyle = true;
             this.bCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.bCancel.Name = "bCancel";
             this.bCancel.UseVisualStyleBackColor = true;
@@ -59,7 +58,6 @@ namespace GVDEditor.UI.StateDgm
             // bOk
             //
             resources.ApplyResources(this.bOk, "bOk");
-            this.bOk.DefaultStyle = true;
             this.bOk.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.bOk.Name = "bOk";
             this.bOk.UseVisualStyleBackColor = true;

@@ -180,7 +180,6 @@ namespace GVDEditor.UI.StateDgm
             tcCenter.BorderThickness = 1;
             tcCenter.Controls.Add(tpGraph);
             tcCenter.Controls.Add(tpText);
-            tcCenter.DefaultStyle = true;
             resources.ApplyResources(tcCenter, "tcCenter");
             tcCenter.HeaderBackColor = SystemColors.Control;
             tcCenter.HeaderForeColor = Color.Black;
@@ -228,7 +227,6 @@ namespace GVDEditor.UI.StateDgm
             tcBottom.Controls.Add(tpEvents);
             tcBottom.Controls.Add(tpStarters);
             tcBottom.Controls.Add(tpProblems);
-            tcBottom.DefaultStyle = true;
             resources.ApplyResources(tcBottom, "tcBottom");
             tcBottom.HeaderBackColor = SystemColors.Control;
             tcBottom.HeaderForeColor = Color.Black;
