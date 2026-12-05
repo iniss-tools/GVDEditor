@@ -8,7 +8,7 @@ using GVDEditor.UI.Analysis;
 namespace GVDEditor.Tests.UI.Analysis;
 
 /// <summary>
-/// Panel Analyza grafikonu bez hlavneho okna: filtre zavaznosti s poctom, poradie problemov a zastaraly vysledok po zmene
+/// Panel Problemy (analyza grafikonu) bez hlavneho okna: filtre zavaznosti s poctom, poradie problemov a zastaraly vysledok po zmene
 /// grafikonu, pri ktorom sa oprava neda spustit.
 /// </summary>
 [TestClass]

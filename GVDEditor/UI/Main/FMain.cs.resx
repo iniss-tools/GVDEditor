@@ -1229,7 +1229,7 @@
     <value>Zobrazit</value>
   </data>
   <data name="tsmiViewAnalysis.Text" xml:space="preserve">
-    <value>Analýza grafikonu</value>
+    <value>Problémy</value>
   </data>
   <data name="tsmiViewCompare.Text" xml:space="preserve">
     <value>Porovnání grafikonů</value>

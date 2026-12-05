@@ -8,7 +8,7 @@ using ToolsCore.Tools;
 namespace GVDEditor.UI.Analysis;
 
 /// <summary>
-/// Panel Analyza grafikonu v hlavnom okne (ako Zoznam chyb vo Visual Studiu): problemy otvoreneho grafikonu s filtrami
+/// Panel Problemy (analyza grafikonu) v hlavnom okne (ako Zoznam chyb vo Visual Studiu): problemy otvoreneho grafikonu s filtrami
 /// zavaznosti, opakovanie analyzy a oprava vybraneho problemu (aj dvojklikom alebo Enterom). Analyza bezi na pozadi
 /// s priebehom v paneli nastrojov. Po zmene grafikonu mimo panela vysledok zastara (<see cref="MarkStale" />) a opravy
 /// su nedostupne, kym analyza nebezi znova - problemy by mohli patrit uz neexistujucim udajom.

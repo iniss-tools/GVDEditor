@@ -5558,7 +5558,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Analýza grafikonu
+        ///   Looks up a localized string similar to Problémy.
         /// </summary>
         internal static string Panel_Analysis {
             get {
@@ -5567,7 +5567,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Zobraziť panel Analýza grafikonu
+        ///   Looks up a localized string similar to Zobraziť panel Problémy.
         /// </summary>
         internal static string Cmd_ViewAnalysis {
             get {
@@ -8942,7 +8942,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Analýza grafikonu našla chyby: {0}. INISS taký grafikon pravdepodobne nespustí správne.  Áno – spustiť INISS aj tak Nie – otvoriť analýzu Zrušiť – nespúšťať.
+        ///   Looks up a localized string similar to Analýza grafikonu našla chyby: {0}. INISS taký grafikon pravdepodobne nespustí správne.  Áno – spustiť INISS aj tak Nie – zobraziť problémy Zrušiť – nespúšťať.
         /// </summary>
         internal static string Run_AnalysisErrors {
             get {

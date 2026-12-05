@@ -61,7 +61,7 @@ internal sealed class Shots(Program.Options options, string theme, List<string> 
             // hlavné okno s vybraným rýchlikom
             Shot("hlavne-okno/hlavne-okno", main, form =>
             {
-                // panel Analyza grafikonu dole berie miesto tabulke vlakov
+                // panel Problemy dole berie miesto tabulke vlakov
                 Resize(form, 1420, 760);
                 SelectTrain(form, trains.IndexOf(express));
             }, dispose: false);
@@ -252,7 +252,7 @@ internal sealed class Shots(Program.Options options, string theme, List<string> 
             var endValidData = gvdDir.GVD.EndValidData;
             Program.Context.Document.TabTabs.Add(emptyTab);
             gvdDir.GVD.EndValidData = new DateOnly(2026, 6, 30);
-            // panel Analyza grafikonu v hlavnom okne (prikaz Analyzovat grafikon), vybrany prvy problem
+            // panel Problemy v hlavnom okne (prikaz Analyzovat grafikon), vybrany prvy problem
             Shot("analyza-grafikonu/analyza-grafikonu", main, form =>
             {
                 form.GetType().GetMethod("ShowAnalyzeGVD", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(form, null);

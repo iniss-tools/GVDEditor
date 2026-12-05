@@ -3131,7 +3131,7 @@ Zrušiť – nič nerobiť</value>
     <value>Analýza grafikonu našla chyby: {0}. INISS taký grafikon pravdepodobne nespustí správne.
 
 Áno – spustiť INISS aj tak
-Nie – otvoriť analýzu
+Nie – zobraziť problémy
 Zrušiť – nespúšťať</value>
   </data>
   <data name="Run_BranchByArgument" xml:space="preserve">
@@ -4115,10 +4115,10 @@ Pred zápisom sa uloží záloha.</value>
     <value>Grafikon s týmto názvom už v inštalácii INISS2 je.</value>
   </data>
   <data name="Panel_Analysis" xml:space="preserve">
-    <value>Analýza grafikonu</value>
+    <value>Problémy</value>
   </data>
   <data name="Cmd_ViewAnalysis" xml:space="preserve">
-    <value>Zobraziť panel Analýza grafikonu</value>
+    <value>Zobraziť panel Problémy</value>
   </data>
   <data name="Cmd_ResetLayout" xml:space="preserve">
     <value>Obnoviť rozloženie okna</value>
