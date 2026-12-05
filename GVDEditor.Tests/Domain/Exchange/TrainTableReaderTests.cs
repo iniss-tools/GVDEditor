@@ -1,15 +1,15 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using GVDEditor.Domain.Entities;
-using GVDEditor.UI.Import;
+using GVDEditor.Domain.Exchange;
 
-namespace GVDEditor.Tests.UI.Import;
+namespace GVDEditor.Tests.Domain.Exchange;
 
 /// <summary>
 /// Import dat (Subor → Importovat → Data…): trasa vlaku a stanice v kratkom a dlhom hlaseni.
 /// </summary>
 [TestClass]
 [SuppressMessage("Naming", "CA1707:Identifiers should not contain underscores")]
-public class ImportDataTests
+public class TrainTableReaderTests
 {
     private const string Home = "9900100";
 
@@ -44,7 +44,7 @@ public class ImportDataTests
     [TestMethod]
     public void Trasa_RozdeliSaPodlaTejtoStanice()
     {
-        var (zo, @do) = FImportData.BuildRoute([Velka, Dolne, Hranicna, Sklene], Home, null, null);
+        var (zo, @do) = TrainTableReader.BuildRoute([Velka, Dolne, Hranicna, Sklene], Home, null, null);
 
         CollectionAssert.AreEqual(new[] { Velka.ID }, zo.Select(s => s.ID).ToArray());
         CollectionAssert.AreEqual(new[] { Hranicna.ID, Sklene.ID }, @do.Select(s => s.ID).ToArray());
@@ -53,7 +53,7 @@ public class ImportDataTests
     [TestMethod]
     public void Trasa_BezStlpcaDlhehoHlasenia_VsetkyStaniceVDlhom()
     {
-        var (zo, @do) = FImportData.BuildRoute([Velka, Dolne, Hranicna], Home, null, null);
+        var (zo, @do) = TrainTableReader.BuildRoute([Velka, Dolne, Hranicna], Home, null, null);
 
         Assert.IsTrue(zo.Concat(@do).All(s => s.IsInLongReport && !s.IsInShortReport));
     }
@@ -61,7 +61,7 @@ public class ImportDataTests
     [TestMethod]
     public void Trasa_StanicaVKratkomAjDlhom_MaObePriznaky()
     {
-        var (_, @do) = FImportData.BuildRoute([Dolne, Hranicna, Sklene], Home,
+        var (_, @do) = TrainTableReader.BuildRoute([Dolne, Hranicna, Sklene], Home,
             shortStations: [Sklene], longStations: [Hranicna, Sklene]);
 
         Assert.IsFalse(@do[0].IsInShortReport);
@@ -73,7 +73,7 @@ public class ImportDataTests
     [TestMethod]
     public void Trasa_NemeniStaniceZoZoznamu()
     {
-        FImportData.BuildRoute([Velka, Dolne], Home, [Velka], [Velka]);
+        TrainTableReader.BuildRoute([Velka, Dolne], Home, [Velka], [Velka]);
 
         Assert.IsFalse(Velka.IsInShortReport);
         Assert.IsFalse(Velka.IsInLongReport);

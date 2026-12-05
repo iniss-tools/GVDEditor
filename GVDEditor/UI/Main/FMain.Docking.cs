@@ -8,7 +8,7 @@ using ToolsCore.Tools;
 
 namespace GVDEditor.UI.Main;
 
-// ukotvitelne panely (ExDockManager): tabulka vlakov v dokumente, analyza grafikonu dole
+// ukotvitelne panely (ExDockManager): tabulka vlakov v dokumente, analyza a porovnanie grafikonov dole
 internal partial class FMain
 {
     // kluc panela v ulozenom rozlozeni (config.xml) - nemenit
@@ -35,6 +35,7 @@ internal partial class FMain
 
         _dock.AddPanel(_analysisPanel, ExDockSide.Bottom);
         _dock.SetZoneSize(ExDockSide.Bottom, 180);
+        AddComparePanel();
         Controls.Add(_dock);
         // na miesto tabulky - pred panelmi ukotvenymi k okraju, aby vyplnil zvysok okna
         Controls.SetChildIndex(_dock, index);
@@ -42,6 +43,7 @@ internal partial class FMain
 
         _defaultLayout = _dock.SaveLayout();
         GridColumns.Attach(_analysisView.Grid, "Problems", () => _ctx.Config, () => UI.Settings.SettingsWindow.SaveConfig(_ctx.Config));
+        AttachCompareColumns();
     }
 
     private AnalysisView CreateAnalysisView() => new(progress =>

@@ -126,14 +126,18 @@ namespace GVDEditor.UI.Main
             tsmiImportGVD = new ToolStripMenuItem();
             tsmiExport = new IconToolStripMenuItem();
             tsmiExportIniss2 = new ToolStripMenuItem();
+            tsmiExportTrains = new IconToolStripMenuItem();
+            tsmiPrintTrains = new IconToolStripMenuItem();
             tsmiImportELIS = new ToolStripMenuItem();
             toolStripSeparator3 = new ToolStripSeparator();
             tsmiSave = new IconToolStripMenuItem();
             toolStripSeparator18 = new ToolStripSeparator();
             tsmiAnalyze = new IconToolStripMenuItem();
+            tsmiCompare = new IconToolStripMenuItem();
             tsmiUpravit = new ToolStripMenuItem();
             tsmiView = new ToolStripMenuItem();
             tsmiViewAnalysis = new IconToolStripMenuItem();
+            tsmiViewCompare = new IconToolStripMenuItem();
             tssView1 = new ToolStripSeparator();
             tsmiResetLayout = new ToolStripMenuItem();
             tsmiUndo = new IconToolStripMenuItem();
@@ -336,7 +340,7 @@ namespace GVDEditor.UI.Main
             // 
             // tsmiSubor
             // 
-            tsmiSubor.DropDownItems.AddRange(new ToolStripItem[] { tsmiNew, toolStripSeparator6, tsmiOpen, tsmiRecent, toolStripSeparator4, tsmiImport, tsmiExport, toolStripSeparator3, tsmiSave, toolStripSeparator18, tsmiAnalyze });
+            tsmiSubor.DropDownItems.AddRange(new ToolStripItem[] { tsmiNew, toolStripSeparator6, tsmiOpen, tsmiRecent, toolStripSeparator4, tsmiImport, tsmiExport, toolStripSeparator3, tsmiSave, tsmiPrintTrains, toolStripSeparator18, tsmiAnalyze, tsmiCompare });
             tsmiSubor.Name = "tsmiSubor";
             resources.ApplyResources(tsmiSubor, "tsmiSubor");
             // 
@@ -393,10 +397,16 @@ namespace GVDEditor.UI.Main
             // 
             // tsmiExport
             // 
-            tsmiExport.DropDownItems.AddRange(new ToolStripItem[] { tsmiExportIniss2 });
+            tsmiExport.DropDownItems.AddRange(new ToolStripItem[] { tsmiExportTrains, tsmiExportIniss2 });
             resources.ApplyResources(tsmiExport, "tsmiExport");
             tsmiExport.Name = "tsmiExport";
             tsmiExport.IconName = "export";
+            // 
+            // tsmiExportTrains
+            // 
+            tsmiExportTrains.IconName = "document-table";
+            tsmiExportTrains.Name = "tsmiExportTrains";
+            resources.ApplyResources(tsmiExportTrains, "tsmiExportTrains");
             // 
             // tsmiExportIniss2
             // 
@@ -414,6 +424,12 @@ namespace GVDEditor.UI.Main
             tsmiSave.Name = "tsmiSave";
             tsmiSave.IconName = "save";
             // 
+            // tsmiPrintTrains
+            // 
+            tsmiPrintTrains.IconName = "print";
+            tsmiPrintTrains.Name = "tsmiPrintTrains";
+            resources.ApplyResources(tsmiPrintTrains, "tsmiPrintTrains");
+            // 
             // toolStripSeparator18
             // 
             toolStripSeparator18.Name = "toolStripSeparator18";
@@ -425,6 +441,12 @@ namespace GVDEditor.UI.Main
             tsmiAnalyze.Name = "tsmiAnalyze";
             tsmiAnalyze.IconName = "document-search";
             // 
+            // tsmiCompare
+            // 
+            tsmiCompare.IconName = "compare";
+            tsmiCompare.Name = "tsmiCompare";
+            resources.ApplyResources(tsmiCompare, "tsmiCompare");
+            // 
             // tsmiUpravit
             // 
             tsmiUpravit.DropDownItems.AddRange(new ToolStripItem[] { tsmiUndo, tsmiRedo, toolStripSeparator20, tsmimAddTrain, tsmimEditTrain, toolStripSeparator2, tsmiDeleteTrain, toolStripSeparator1, tsmiDuplikovat });
@@ -433,7 +455,7 @@ namespace GVDEditor.UI.Main
             // 
             // tsmiView
             // 
-            tsmiView.DropDownItems.AddRange(new ToolStripItem[] { tsmiViewAnalysis, tssView1, tsmiResetLayout });
+            tsmiView.DropDownItems.AddRange(new ToolStripItem[] { tsmiViewAnalysis, tsmiViewCompare, tssView1, tsmiResetLayout });
             tsmiView.Name = "tsmiView";
             resources.ApplyResources(tsmiView, "tsmiView");
             // 
@@ -442,6 +464,12 @@ namespace GVDEditor.UI.Main
             tsmiViewAnalysis.IconName = "document-search";
             tsmiViewAnalysis.Name = "tsmiViewAnalysis";
             resources.ApplyResources(tsmiViewAnalysis, "tsmiViewAnalysis");
+            // 
+            // tsmiViewCompare
+            // 
+            tsmiViewCompare.IconName = "compare";
+            tsmiViewCompare.Name = "tsmiViewCompare";
+            resources.ApplyResources(tsmiViewCompare, "tsmiViewCompare");
             // 
             // tssView1
             // 
@@ -1211,7 +1239,7 @@ namespace GVDEditor.UI.Main
             // 
             // LinkaOdchod
             // 
-            LinkaOdchod.DataPropertyName = "LinkaDeparture";
+            LinkaOdchod.DataPropertyName = "LineDeparture";
             resources.ApplyResources(LinkaOdchod, "LinkaOdchod");
             LinkaOdchod.Name = "LinkaOdchod";
             // 
@@ -2227,6 +2255,7 @@ namespace GVDEditor.UI.Main
         private ToolStripMenuItem tsmiUpravit;
         private ToolStripMenuItem tsmiView;
         private IconToolStripMenuItem tsmiViewAnalysis;
+        private IconToolStripMenuItem tsmiViewCompare;
         private ToolStripSeparator tssView1;
         private ToolStripMenuItem tsmiResetLayout;
         private IconToolStripMenuItem tsmiUndo;
@@ -2305,6 +2334,8 @@ namespace GVDEditor.UI.Main
         private ToolStripMenuItem tsmiImportGVD;
         private IconToolStripMenuItem tsmiExport;
         private ToolStripMenuItem tsmiExportIniss2;
+        private IconToolStripMenuItem tsmiExportTrains;
+        private IconToolStripMenuItem tsmiPrintTrains;
         private ToolStripMenuItem tsmimImportData;
         private ToolStripMenuItem tsmimImportGVD;
         private ToolStripMenuItem tsmiImportELIS;
@@ -2399,6 +2430,7 @@ namespace GVDEditor.UI.Main
         private IconToolStripMenuItem tsmiTabTabEditor;
         private ToolStripSeparator toolStripSeparator18;
         private IconToolStripMenuItem tsmiAnalyze;
+        private IconToolStripMenuItem tsmiCompare;
         private IconToolStripButton tsbShutdownINISS;
         private IconToolStripMenuItem tsmimShutdownINISS;
         private ToolStripMenuItem tsmiTools;

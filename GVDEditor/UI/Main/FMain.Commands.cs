@@ -34,10 +34,14 @@ internal partial class FMain
         Add(GvdCommands.ImportGvd, ShowImportGVD, installation, tsmiImportGVD, tsmimImportGVD);
         Add(GvdCommands.ImportData, ShowImportData, grafikon, tsmiImportData, tsmimImportData);
         Add(GvdCommands.ImportElis, ShowImportElis, grafikon, tsmiImportELIS, tsmimImportELIS);
+        Add(GvdCommands.ExportTrains, ShowExportTrains, grafikon, tsmiExportTrains);
         Add(GvdCommands.ExportIniss2, ShowExportIniss2, grafikons, tsmiExportIniss2);
         Add(GvdCommands.Save, () => DoSave(), grafikon, tsmiSave, tsbSave);
+        Add(GvdCommands.PrintTrains, ShowPrintTrains, grafikon, tsmiPrintTrains);
         Add(GvdCommands.Analyze, ShowAnalyzeGVD, grafikon, tsmiAnalyze);
+        Add(GvdCommands.Compare, ShowCompareGVD, grafikon, tsmiCompare);
         Add(GvdCommands.ViewAnalysis, () => _dock.ShowPanel(_analysisPanel), null, tsmiViewAnalysis);
+        Add(GvdCommands.ViewCompare, () => _dock.ShowPanel(_comparePanel), null, tsmiViewCompare);
         Add(GvdCommands.ResetLayout, ResetLayout, null, tsmiResetLayout);
 
         Add(GvdCommands.Undo, Undo, () => _history?.CanUndo == true, tsmiUndo, tssbUndo);

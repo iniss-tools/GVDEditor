@@ -193,6 +193,9 @@
   <data name="tsmiAnalyze.Text" xml:space="preserve">
     <value>Analyzovat grafikon</value>
   </data>
+  <data name="tsmiCompare.Text" xml:space="preserve">
+    <value>Porovnat grafikony...</value>
+  </data>
   <data name="tsmimAddTrain.Size" type="System.Drawing.Size, System.Drawing">
     <value>200, 22</value>
   </data>
@@ -1102,6 +1105,12 @@
   <data name="tsmiExport.Text" xml:space="preserve">
     <value>Exportovat</value>
   </data>
+  <data name="tsmiExportTrains.Text" xml:space="preserve">
+    <value>Vlaky do tabulky...</value>
+  </data>
+  <data name="tsmiPrintTrains.Text" xml:space="preserve">
+    <value>Tisknout seznam vlaků...</value>
+  </data>
   <data name="tsmiExportIniss2.Text" xml:space="preserve">
     <value>Do INISS2...</value>
   </data>
@@ -1221,6 +1230,9 @@
   </data>
   <data name="tsmiViewAnalysis.Text" xml:space="preserve">
     <value>Analýza grafikonu</value>
+  </data>
+  <data name="tsmiViewCompare.Text" xml:space="preserve">
+    <value>Porovnání grafikonů</value>
   </data>
   <data name="tsmiResetLayout.Text" xml:space="preserve">
     <value>Obnovit rozložení okna</value>

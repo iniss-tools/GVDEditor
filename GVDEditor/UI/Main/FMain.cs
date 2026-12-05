@@ -77,6 +77,7 @@ internal partial class FMain : ExForm, IAnalyzerHost
         _dialogs = dialogs;
         InitializeComponent();
         _analysisView = CreateAnalysisView();
+        _compareView = CreateCompareView();
         InitDocking();
 
         _iniss.StateChanged += Iniss_StateChanged;
@@ -193,8 +194,9 @@ internal partial class FMain : ExForm, IAnalyzerHost
     /// </summary>
     private void BindDocument()
     {
-        // problemy patria predchadzajucemu grafikonu (alebo jeho starsiemu stavu z disku)
+        // problemy aj porovnanie patria predchadzajucemu grafikonu (alebo jeho starsiemu stavu z disku)
         _analysisView.Clear();
+        _compareView.Clear();
         Kolaj.DataSource = _ctx.Document.Tracks;
         Dopravca.DataSource = _ctx.Document.Operators;
 

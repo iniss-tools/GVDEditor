@@ -183,6 +183,12 @@
   <data name="tsmiImport.Text" xml:space="preserve">
     <value>Importovať</value>
   </data>
+  <data name="tsmiExportTrains.Size" type="System.Drawing.Size, System.Drawing">
+    <value>180, 22</value>
+  </data>
+  <data name="tsmiExportTrains.Text" xml:space="preserve">
+    <value>Vlaky do tabuľky...</value>
+  </data>
   <data name="tsmiExportIniss2.Size" type="System.Drawing.Size, System.Drawing">
     <value>161, 22</value>
   </data>
@@ -213,6 +219,15 @@
   <data name="tsmiSave.Text" xml:space="preserve">
     <value>Uložiť</value>
   </data>
+  <data name="tsmiPrintTrains.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="tsmiPrintTrains.Size" type="System.Drawing.Size, System.Drawing">
+    <value>180, 22</value>
+  </data>
+  <data name="tsmiPrintTrains.Text" xml:space="preserve">
+    <value>Tlačiť zoznam vlakov...</value>
+  </data>
   <data name="toolStripSeparator18.Size" type="System.Drawing.Size, System.Drawing">
     <value>177, 6</value>
   </data>
@@ -224,6 +239,15 @@
   </data>
   <data name="tsmiAnalyze.Text" xml:space="preserve">
     <value>Analyzovať grafikon</value>
+  </data>
+  <data name="tsmiCompare.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="tsmiCompare.Size" type="System.Drawing.Size, System.Drawing">
+    <value>180, 22</value>
+  </data>
+  <data name="tsmiCompare.Text" xml:space="preserve">
+    <value>Porovnať grafikony...</value>
   </data>
   <data name="tsmiSubor.Size" type="System.Drawing.Size, System.Drawing">
     <value>50, 19</value>
@@ -2466,6 +2490,12 @@
   <data name="&gt;&gt;tsmiExport.Type" xml:space="preserve">
     <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
   </data>
+  <data name="&gt;&gt;tsmiExportTrains.Name" xml:space="preserve">
+    <value>tsmiExportTrains</value>
+  </data>
+  <data name="&gt;&gt;tsmiExportTrains.Type" xml:space="preserve">
+    <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
+  </data>
   <data name="&gt;&gt;tsmiExportIniss2.Name" xml:space="preserve">
     <value>tsmiExportIniss2</value>
   </data>
@@ -2484,6 +2514,12 @@
   <data name="&gt;&gt;tsmiSave.Type" xml:space="preserve">
     <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
   </data>
+  <data name="&gt;&gt;tsmiPrintTrains.Name" xml:space="preserve">
+    <value>tsmiPrintTrains</value>
+  </data>
+  <data name="&gt;&gt;tsmiPrintTrains.Type" xml:space="preserve">
+    <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
+  </data>
   <data name="&gt;&gt;toolStripSeparator18.Name" xml:space="preserve">
     <value>toolStripSeparator18</value>
   </data>
@@ -2494,6 +2530,12 @@
     <value>tsmiAnalyze</value>
   </data>
   <data name="&gt;&gt;tsmiAnalyze.Type" xml:space="preserve">
+    <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;tsmiCompare.Name" xml:space="preserve">
+    <value>tsmiCompare</value>
+  </data>
+  <data name="&gt;&gt;tsmiCompare.Type" xml:space="preserve">
     <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;tsmiUpravit.Name" xml:space="preserve">
@@ -3462,6 +3504,12 @@
   <data name="tsmiViewAnalysis.Text" xml:space="preserve">
     <value>Analýza grafikonu</value>
   </data>
+  <data name="tsmiViewCompare.Size" type="System.Drawing.Size, System.Drawing">
+    <value>220, 22</value>
+  </data>
+  <data name="tsmiViewCompare.Text" xml:space="preserve">
+    <value>Porovnanie grafikonov</value>
+  </data>
   <data name="tssView1.Size" type="System.Drawing.Size, System.Drawing">
     <value>217, 6</value>
   </data>
@@ -3481,6 +3529,12 @@
     <value>tsmiViewAnalysis</value>
   </data>
   <data name="&gt;&gt;tsmiViewAnalysis.Type" xml:space="preserve">
+    <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;tsmiViewCompare.Name" xml:space="preserve">
+    <value>tsmiViewCompare</value>
+  </data>
+  <data name="&gt;&gt;tsmiViewCompare.Type" xml:space="preserve">
     <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;tssView1.Name" xml:space="preserve">

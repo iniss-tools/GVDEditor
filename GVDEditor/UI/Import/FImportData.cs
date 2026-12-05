@@ -1,10 +1,8 @@
 ﻿using System.Data;
-using System.Globalization;
-using ToolsCore.Iniss.Calendar;
 using GVDEditor.Domain.Entities;
+using GVDEditor.Domain.Exchange;
 using GVDEditor.Properties;
 using GVDEditor.UI.Settings;
-using ToolsCore.Iniss.Entities;
 using ToolsCore.Iniss.Tools;
 using TableFileReader = ToolsCore.Iniss.Tools.TableFileReader;
 using ToolsCore.Tools;
@@ -61,9 +59,6 @@ internal partial class FImportData : Form
 
     private void bImport_Click(object sender, EventArgs e)
     {
-        var fmtException =
-            Resources.Import_ConvertFailed;
-
         if (_dataTable == null || _dataTable.Rows.Count == 0 || _dataTable.Columns.Count == 0)
         {
             Utils.ShowError(Resources.FImportData_Nie_sú_zadané_údaje_pre_import);
@@ -87,11 +82,12 @@ internal partial class FImportData : Form
             return;
         }
 
-        var trains = new List<Train>(_dataTable.Rows.Count);
-
         try
         {
-            Deserialize();
+            var rows = _dataTable.Rows.Cast<DataRow>()
+                .Select(row => (IReadOnlyList<string>)row.ItemArray.Select(value => value?.ToString() ?? "").ToList())
+                .ToList();
+            ImportedTrains = TrainTableReader.Read(_selectedColumnTypes, rows, TrainTableContext.From(_ctx, _gvd));
         }
         catch (Exception ex) when (ErrorReport.CatchErrors)
         {
@@ -100,340 +96,8 @@ internal partial class FImportData : Form
             return;
         }
 
-        ImportedTrains = trains;
         ReplaceTrains = rbRemoveAndInsert.Checked;
         DialogResult = DialogResult.OK;
-
-        void Deserialize()
-        {
-            for (var i = 0; i < _dataTable.Rows.Count; i++)
-            {
-                var train = new Train { Variant = -1 };
-
-                for (var j = 0; j < _selectedColumnTypes.Count; j++)
-                {
-                    var data = _dataTable.Rows[i][j].ToString()!;
-
-                    if (_selectedColumnTypes[j] == ImportTrainColumnType.Number)
-                    {
-                        train.Number = data;
-                    }
-                    else if (_selectedColumnTypes[j] == ImportTrainColumnType.Type)
-                    {
-                        foreach (var typ in _ctx.Workspace.TrainsTypes)
-                            if (data == typ.Key)
-                                train.Type = typ;
-
-                        if (train.Type == null)
-                            throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, data, i + 1, j + 1, _selectedColumnTypes[j], typeof(TrainType)));
-                    }
-                    else if (_selectedColumnTypes[j] == ImportTrainColumnType.Variant)
-                    {
-                        // prazdna bunka = vlak bez varianty
-                        if (string.IsNullOrWhiteSpace(data))
-                        {
-                            train.Variant = -1;
-                            continue;
-                        }
-
-                        if (!int.TryParse(data, out var num))
-                            throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, data, i + 1, j + 1, _selectedColumnTypes[j], typeof(int)));
-
-                        train.Variant = num;
-                    }
-                    else if (_selectedColumnTypes[j] == ImportTrainColumnType.Nazov)
-                    {
-                        train.Name = data.Trim();
-                    }
-                    else if (_selectedColumnTypes[j] == ImportTrainColumnType.DopravcaId)
-                    {
-                        if (string.IsNullOrEmpty(data))
-                        {
-                            train.Operator = Operator.None;
-                        }
-                        else
-                        {
-                            if (!int.TryParse(data, out var num))
-                                throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, data, i + 1, j + 1,
-                                    _selectedColumnTypes[j], typeof(Operator)));
-
-                            var oper = Operator.GetFromID(_ctx.Document.Operators, num);
-
-                            if (oper == null)
-                                throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, data, i + 1, j + 1,
-                                    _selectedColumnTypes[j], typeof(Operator)));
-
-                            train.Operator = oper;
-                        }
-                    }
-                    else if (_selectedColumnTypes[j] == ImportTrainColumnType.DopravcaName)
-                    {
-                        if (string.IsNullOrEmpty(data))
-                        {
-                            train.Operator = Operator.None;
-                        }
-                        else
-                        {
-                            var oper = Operator.GetFromName(_ctx.Document.Operators, data);
-                            train.Operator = oper ?? throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, data, i + 1, j + 1,
-                                _selectedColumnTypes[j], typeof(Operator)));
-                        }
-                    }
-                    else if (_selectedColumnTypes[j] == ImportTrainColumnType.Track)
-                    {
-                        var trk = Track.GetFromID(_ctx.Document.Tracks, data);
-                        train.Track = trk ?? throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, data, i + 1, j + 1,
-                            _selectedColumnTypes[j], typeof(Track)));
-                    }
-                    else if (_selectedColumnTypes[j] == ImportTrainColumnType.LinkaOdchod)
-                    {
-                        train.LineDeparture = data.Trim();
-                    }
-                    else if (_selectedColumnTypes[j] == ImportTrainColumnType.LinkaPrichod)
-                    {
-                        train.LineArrival = data.Trim();
-                    }
-                    else if (_selectedColumnTypes[j] == ImportTrainColumnType.Languages)
-                    {
-                        var langs = new List<FyzLanguage>();
-
-                        data = data.Trim().Replace(" ", "");
-                        var langsArrayS = data.Split(',');
-
-                        foreach (var s in langsArrayS)
-                        {
-                            var language = FyzLanguage.GetLanguageFromKey(_ctx.Document.LocalLanguages, s);
-
-                            if (language == null)
-                                throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, data, i + 1, j + 1,
-                                    _selectedColumnTypes[j], typeof(FyzLanguage)));
-
-                            langs.Add(language);
-                        }
-
-                        train.Languages = langs;
-                    }
-                    else if (_selectedColumnTypes[j] == ImportTrainColumnType.Attributes)
-                    {
-                        train.IsMedzistatny = data.Contains('M');
-                        train.IsMiestenkovy = data.Contains('R');
-                        train.IsMimoriadny = data.Contains('X');
-                        train.IsDialkovy = data.Contains('D');
-                        train.IsIbaLozkovy = data.Contains('L');
-                        train.IsNizkopodlazny = data.Contains('N');
-                        train.IsPrestupovy = data.Contains('P');
-                        train.IsPriznakO = data.Contains('O');
-                    }
-                }
-
-                //stlpce, ktore potrebuju data predchadzajucich nadobudnutych hodnot
-
-                if (_selectedColumnTypes.Contains(ImportTrainColumnType.AllStationsID) ||
-                    _selectedColumnTypes.Contains(ImportTrainColumnType.AllStationsName))
-                {
-                    var byId = _selectedColumnTypes.Contains(ImportTrainColumnType.AllStationsID);
-                    var allStations = ReadStations(i, byId ? ImportTrainColumnType.AllStationsID : ImportTrainColumnType.AllStationsName, byId)!;
-                    var shortStations = ReadStations(i, byId ? ImportTrainColumnType.StationsShortID : ImportTrainColumnType.StationsShortName, byId);
-                    var longStations = ReadStations(i, byId ? ImportTrainColumnType.StationsLongID : ImportTrainColumnType.StationsLongName, byId);
-
-                    var (zo, @do) = BuildRoute(allStations, _gvd.ThisStation.ID, shortStations, longStations);
-                    train.StaniceZoSmeru.AddRange(zo);
-                    train.StaniceDoSmeru.AddRange(@do);
-
-                    SetSmerovanie();
-                }
-                else if (_selectedColumnTypes.Contains(ImportTrainColumnType.Routing))
-                {
-                    var index = _selectedColumnTypes.IndexOf(ImportTrainColumnType.Routing);
-                    var data = _dataTable.Rows[i][index].ToString()!;
-
-                    if (!Routing.TryParse(data, out var routing))
-                        throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, data, i + 1, index + 1,
-                            _selectedColumnTypes[index], typeof(Routing)));
-
-                    train.Routing = routing;
-                }
-                else
-                {
-                    throw new InvalidDataException(Resources.Import_NoRoute);
-                }
-
-                void SetSmerovanie()
-                {
-                    if (train.StaniceZoSmeru.Count != 0 && train.StaniceDoSmeru.Count != 0)
-                        train.Routing = Routing.Prechadzajuci;
-                    else if (train.StaniceZoSmeru.Count != 0)
-                        train.Routing = Routing.Konciaci;
-                    else if (train.StaniceDoSmeru.Count != 0) train.Routing = Routing.Vychadzajuci;
-                    else throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, Resources.Import_OnlyHomeStation, i + 1));
-                }
-
-                var iPrichod = _selectedColumnTypes.IndexOf(ImportTrainColumnType.Prichod);
-                var dataPrichod = _dataTable.Rows[i][iPrichod].ToString()!;
-                var iOdchod = _selectedColumnTypes.IndexOf(ImportTrainColumnType.Odchod);
-                var dataOdchod = _dataTable.Rows[i][iOdchod].ToString()!;
-
-                if (train.Routing == Routing.Prechadzajuci)
-                {
-                    if (!ParseUtils.TryParseTime(dataPrichod, out var timePrichod))
-                        throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, dataPrichod, i + 1, iPrichod,
-                            _selectedColumnTypes[iPrichod], typeof(DateTime)));
-
-                    if (!ParseUtils.TryParseTime(dataOdchod, out var timeOdchod))
-                        throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, dataOdchod, i + 1, iOdchod,
-                            _selectedColumnTypes[iOdchod], typeof(DateTime)));
-
-                    train.Arrival = TimeOnly.FromDateTime(timePrichod);
-                    train.Departure = TimeOnly.FromDateTime(timeOdchod);
-                }
-                else if (train.Routing == Routing.Vychadzajuci)
-                {
-                    if (!ParseUtils.TryParseTime(dataOdchod, out var timeOdchod))
-                        throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, dataOdchod, i + 1, iOdchod,
-                            _selectedColumnTypes[iOdchod], typeof(DateTime)));
-
-                    train.Departure = TimeOnly.FromDateTime(timeOdchod);
-                }
-                else
-                {
-                    if (!ParseUtils.TryParseTime(dataPrichod, out var timePrichod))
-                        throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, dataPrichod, i + 1, iPrichod,
-                            _selectedColumnTypes[iPrichod], typeof(DateTime)));
-
-                    train.Arrival = TimeOnly.FromDateTime(timePrichod);
-                }
-
-                if (_selectedColumnTypes.Contains(ImportTrainColumnType.PlatnostOd))
-                {
-                    var index = _selectedColumnTypes.IndexOf(ImportTrainColumnType.PlatnostOd);
-                    var data = _dataTable.Rows[i][index].ToString()!;
-
-                    if (!ParseUtils.TryParseDateAlts(data, out var date))
-                        throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, data, i + 1, index, _selectedColumnTypes[index],
-                            typeof(DateTime)));
-
-                    train.ZaciatokPlatnosti = DateOnly.FromDateTime(date);
-                }
-
-                if (_selectedColumnTypes.Contains(ImportTrainColumnType.PlatnostDo))
-                {
-                    var index = _selectedColumnTypes.IndexOf(ImportTrainColumnType.PlatnostDo);
-                    var data = _dataTable.Rows[i][index].ToString()!;
-
-                    if (!ParseUtils.TryParseDateAlts(data, out var date))
-                        throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, data, i + 1, index, _selectedColumnTypes[index],
-                            typeof(DateTime)));
-
-                    train.KoniecPlatnosti = DateOnly.FromDateTime(date);
-                }
-
-                train.Operator ??= Operator.None;
-
-                train.Languages ??= [];
-
-                if (train.ZaciatokPlatnosti == default) train.ZaciatokPlatnosti = _gvd.StartValidTimeTable;
-
-                if (train.KoniecPlatnosti == default) train.KoniecPlatnosti = _gvd.EndValidTimeTable;
-
-                if (_selectedColumnTypes.Contains(ImportTrainColumnType.DateRemText))
-                {
-                    var index = _selectedColumnTypes.IndexOf(ImportTrainColumnType.DateRemText);
-                    var data = _dataTable.Rows[i][index].ToString()!;
-
-                    try
-                    {
-                        var test = new DateLimit(train.ZaciatokPlatnosti, train.KoniecPlatnosti);
-                        test.TextToBitArray(data);
-                    }
-                    catch (Exception exception)
-                    {
-                        throw new ArgumentException(
-                            string.Format(CultureInfo.CurrentCulture, fmtException, data, i + 1, index, _selectedColumnTypes[index], typeof(DateTime)) + " " +
-                            exception.Message);
-                    }
-
-                    train.DateLimitText = data;
-                }
-
-                if (_selectedColumnTypes.Contains(ImportTrainColumnType.DateRemBitArray))
-                {
-                    var index = _selectedColumnTypes.IndexOf(ImportTrainColumnType.DateRemBitArray);
-                    var data = _dataTable.Rows[i][index].ToString()!;
-
-                    string dateRemText;
-                    try
-                    {
-                        var dateRem = new DateLimit(train.ZaciatokPlatnosti, train.KoniecPlatnosti, insertMarks: false);
-                        dateRemText = dateRem.BitArrayToText(ParseUtils.StringToBitArray(data));
-                    }
-                    catch (Exception exception)
-                    {
-                        throw new ArgumentException(
-                            string.Format(CultureInfo.CurrentCulture, fmtException, data, i + 1, index, _selectedColumnTypes[index], typeof(DateTime)) + " " +
-                            exception.Message);
-                    }
-
-                    train.DateLimitText = dateRemText;
-                }
-
-                trains.Add(train);
-            }
-        }
-
-        // stanice zo stlpca daneho typu; null, ak stlpec nie je vybrany
-        List<Station>? ReadStations(int row, ImportTrainColumnType type, bool byId)
-        {
-            var index = _selectedColumnTypes.IndexOf(type);
-            if (index == -1) return null;
-
-            var data = _dataTable!.Rows[row][index].ToString()!;
-            try
-            {
-                return byId ? _ctx.Stations.FromIDList(data) : _ctx.Stations.FromNameList(data);
-            }
-            catch (ArgumentException exception)
-            {
-                throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, fmtException, data, row + 1, index + 1, type, typeof(Station)) + " " +
-                                            exception.Message);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Rozdeli trasu na stanice pred touto stanicou (zo smeru) a za nou (do smeru) a nastavi, v ktorom hlaseni
-    /// sa stanice hlasia.
-    /// </summary>
-    /// <param name="allStations">vsetky stanice trasy vratane tejto stanice</param>
-    /// <param name="homeId">cislo stanice grafikonu</param>
-    /// <param name="shortStations">stanice kratkeho hlasenia, <see langword="null" /> = ziadne</param>
-    /// <param name="longStations">stanice dlheho hlasenia, <see langword="null" /> = vsetky (ako pri pridani stanice do trasy)</param>
-    internal static (List<Station> zo, List<Station> @do) BuildRoute(IReadOnlyList<Station> allStations, string homeId,
-        IReadOnlyCollection<Station>? shortStations, IReadOnlyCollection<Station>? longStations)
-    {
-        var zo = new List<Station>();
-        var @do = new List<Station>();
-        var afterHome = false;
-
-        foreach (var station in allStations)
-        {
-            if (!afterHome && station.ID == homeId)
-            {
-                afterHome = true;
-                continue;
-            }
-
-            // porovnanie podla cisla - Station je record a porovnaval by aj priznaky hlaseni
-            var copy = station with
-            {
-                IsInShortReport = shortStations?.Any(st => st.ID == station.ID) ?? false,
-                IsInLongReport = longStations?.Any(st => st.ID == station.ID) ?? true
-            };
-
-            if (afterHome) @do.Add(copy);
-            else zo.Add(copy);
-        }
-
-        return (zo, @do);
     }
 
     private void bStorno_Click(object sender, EventArgs e)

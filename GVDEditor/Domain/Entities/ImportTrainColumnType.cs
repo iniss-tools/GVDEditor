@@ -93,6 +93,14 @@ public sealed class ImportTrainColumnType : Enumeration<ImportTrainColumnType>
             "kolaj" => Track,
             "kolej" => Track,
             "track" => Track,
+            "kolaj odchodu" => TrackDeparture,
+            "kolaj odchod" => TrackDeparture,
+            "kolej odjezdu" => TrackDeparture,
+            "kolej odjezd" => TrackDeparture,
+            "departure track" => TrackDeparture,
+            "vyluka" => Lockout,
+            "lockout" => Lockout,
+            "mos" => Motor,
             "jazyky" => Languages,
             "languages" => Languages,
             "jazyk" => Languages,
@@ -163,6 +171,9 @@ public sealed class ImportTrainColumnType : Enumeration<ImportTrainColumnType>
     public static readonly ImportTrainColumnType StationsShortName = new(22, Resources.ImportColumn_StationsShortName);
     public static readonly ImportTrainColumnType StationsLongName = new(23, Resources.ImportColumn_StationsLongName);
     public static readonly ImportTrainColumnType Attributes = new(24, Resources.ImportColumn_Attributes);
+    public static readonly ImportTrainColumnType TrackDeparture = new(25, Resources.ImportColumn_TrackDeparture);
+    public static readonly ImportTrainColumnType Lockout = new(26, Resources.ImportColumn_Lockout);
+    public static readonly ImportTrainColumnType Motor = new(27, Resources.ImportColumn_Motor);
 
     #endregion
 }

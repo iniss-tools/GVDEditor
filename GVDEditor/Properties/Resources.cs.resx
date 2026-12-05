@@ -4155,4 +4155,292 @@ Před zápisem se uloží záloha.</value>
 
 {1}</value>
   </data>
+  <data name="ImportColumn_TrackDeparture" xml:space="preserve">
+    <value>Kolej (odjezd)</value>
+  </data>
+  <data name="ImportColumn_Lockout" xml:space="preserve">
+    <value>Výluka</value>
+  </data>
+  <data name="ImportColumn_Motor" xml:space="preserve">
+    <value>MOs</value>
+  </data>
+  <data name="TrainTable_Number" xml:space="preserve">
+    <value>Číslo</value>
+  </data>
+  <data name="TrainTable_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="TrainTable_Variant" xml:space="preserve">
+    <value>Varianta</value>
+  </data>
+  <data name="TrainTable_Name" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="TrainTable_Arrival" xml:space="preserve">
+    <value>Příjezd</value>
+  </data>
+  <data name="TrainTable_Departure" xml:space="preserve">
+    <value>Odjezd</value>
+  </data>
+  <data name="TrainTable_Track" xml:space="preserve">
+    <value>Kolej</value>
+  </data>
+  <data name="TrainTable_TrackDeparture" xml:space="preserve">
+    <value>Kolej odjezdu</value>
+  </data>
+  <data name="TrainTable_DateLimit" xml:space="preserve">
+    <value>Datumové omezení</value>
+  </data>
+  <data name="TrainTable_ValidFrom" xml:space="preserve">
+    <value>Platnost od</value>
+  </data>
+  <data name="TrainTable_ValidTo" xml:space="preserve">
+    <value>Platnost do</value>
+  </data>
+  <data name="TrainTable_Operator" xml:space="preserve">
+    <value>Dopravce</value>
+  </data>
+  <data name="TrainTable_Languages" xml:space="preserve">
+    <value>Jazyky</value>
+  </data>
+  <data name="TrainTable_LineArrival" xml:space="preserve">
+    <value>Linka příjezd</value>
+  </data>
+  <data name="TrainTable_LineDeparture" xml:space="preserve">
+    <value>Linka odjezd</value>
+  </data>
+  <data name="TrainTable_Routing" xml:space="preserve">
+    <value>Směrování</value>
+  </data>
+  <data name="TrainTable_Stations" xml:space="preserve">
+    <value>Všechny stanice</value>
+  </data>
+  <data name="TrainTable_StationsShort" xml:space="preserve">
+    <value>Stanice krátké hlášení</value>
+  </data>
+  <data name="TrainTable_StationsLong" xml:space="preserve">
+    <value>Stanice dlouhé hlášení</value>
+  </data>
+  <data name="TrainTable_Attributes" xml:space="preserve">
+    <value>Atributy</value>
+  </data>
+  <data name="TrainTable_Lockout" xml:space="preserve">
+    <value>Výluka</value>
+  </data>
+  <data name="TrainTable_Motor" xml:space="preserve">
+    <value>MOs</value>
+  </data>
+  <data name="TrainList_From" xml:space="preserve">
+    <value>Ze stanice</value>
+  </data>
+  <data name="TrainList_To" xml:space="preserve">
+    <value>Do stanice</value>
+  </data>
+  <data name="TrainList_Route" xml:space="preserve">
+    <value>Trasa</value>
+  </data>
+  <data name="TrainList_LayoutAll" xml:space="preserve">
+    <value>Všechny vlaky</value>
+  </data>
+  <data name="TrainList_LayoutArrivalsDepartures" xml:space="preserve">
+    <value>Příjezdy a odjezdy</value>
+  </data>
+  <data name="TrainList_Arrivals" xml:space="preserve">
+    <value>Příjezdy</value>
+  </data>
+  <data name="TrainList_Departures" xml:space="preserve">
+    <value>Odjezdy</value>
+  </data>
+  <data name="TrainList_Title" xml:space="preserve">
+    <value>Seznam vlaků – {0}</value>
+  </data>
+  <data name="TrainList_Subtitle" xml:space="preserve">
+    <value>Grafikon {0} – {1}</value>
+  </data>
+  <data name="TrainList_Day" xml:space="preserve">
+    <value>Jen vlaky ve dni</value>
+  </data>
+  <data name="TrainTable_SheetName" xml:space="preserve">
+    <value>Vlaky</value>
+  </data>
+  <data name="TrainTable_FileName" xml:space="preserve">
+    <value>Vlaky {0} {1}</value>
+  </data>
+  <data name="Cmd_ExportTrains" xml:space="preserve">
+    <value>Exportovat vlaky do tabulky</value>
+  </data>
+  <data name="Cmd_PrintTrains" xml:space="preserve">
+    <value>Tisknout seznam vlaků</value>
+  </data>
+  <data name="Compare_AreaTrain" xml:space="preserve">
+    <value>Vlak</value>
+  </data>
+  <data name="Compare_VariantPrefix" xml:space="preserve">
+    <value>Varianta {0}: </value>
+  </data>
+  <data name="Compare_Validity" xml:space="preserve">
+    <value>Platnost</value>
+  </data>
+  <data name="Compare_ShortReport" xml:space="preserve">
+    <value>Krátké hlášení</value>
+  </data>
+  <data name="Compare_LongReport" xml:space="preserve">
+    <value>Dlouhé hlášení</value>
+  </data>
+  <data name="Compare_Attributes" xml:space="preserve">
+    <value>Vlastnosti</value>
+  </data>
+  <data name="Compare_Additions" xml:space="preserve">
+    <value>Dodatky</value>
+  </data>
+  <data name="Compare_Radenie" xml:space="preserve">
+    <value>Řazení</value>
+  </data>
+  <data name="Compare_BoardText" xml:space="preserve">
+    <value>Text na tabuli {0}</value>
+  </data>
+  <data name="Compare_Yes" xml:space="preserve">
+    <value>ano</value>
+  </data>
+  <data name="Compare_FlagInternational" xml:space="preserve">
+    <value>Mezistátní</value>
+  </data>
+  <data name="Compare_FlagReservation" xml:space="preserve">
+    <value>Místenkový</value>
+  </data>
+  <data name="Compare_FlagExtra" xml:space="preserve">
+    <value>Mimořádný</value>
+  </data>
+  <data name="Compare_FlagLongDistance" xml:space="preserve">
+    <value>Dálkový</value>
+  </data>
+  <data name="Compare_FlagSleeper" xml:space="preserve">
+    <value>Jen lůž./leh.</value>
+  </data>
+  <data name="Compare_FlagLowFloor" xml:space="preserve">
+    <value>Nízkopodlažní</value>
+  </data>
+  <data name="Compare_FlagTransfer" xml:space="preserve">
+    <value>Přestup</value>
+  </data>
+  <data name="Compare_FlagO" xml:space="preserve">
+    <value>Příznak O</value>
+  </data>
+  <data name="Compare_AreaTrack" xml:space="preserve">
+    <value>Kolej</value>
+  </data>
+  <data name="Compare_AreaPlatform" xml:space="preserve">
+    <value>Nástupiště</value>
+  </data>
+  <data name="Compare_AreaOperator" xml:space="preserve">
+    <value>Dopravce</value>
+  </data>
+  <data name="Compare_AreaStation" xml:space="preserve">
+    <value>Vlastní stanice</value>
+  </data>
+  <data name="Compare_AreaLanguage" xml:space="preserve">
+    <value>Jazyk hlášení</value>
+  </data>
+  <data name="Compare_AreaPhysical" xml:space="preserve">
+    <value>Fyzická tabule</value>
+  </data>
+  <data name="Compare_AreaLogical" xml:space="preserve">
+    <value>Logická tabule</value>
+  </data>
+  <data name="Compare_AreaCatalog" xml:space="preserve">
+    <value>Katalogová tabule</value>
+  </data>
+  <data name="Compare_AreaTabTab" xml:space="preserve">
+    <value>TabTab</value>
+  </data>
+  <data name="Compare_AreaTableText" xml:space="preserve">
+    <value>Text na tabulích</value>
+  </data>
+  <data name="Compare_AreaReportType" xml:space="preserve">
+    <value>Typ hlášení</value>
+  </data>
+  <data name="Compare_AreaStateDgm" xml:space="preserve">
+    <value>Stavový diagram</value>
+  </data>
+  <data name="Compare_FullName" xml:space="preserve">
+    <value>Celý název</value>
+  </data>
+  <data name="Compare_Platform" xml:space="preserve">
+    <value>Nástupiště</value>
+  </data>
+  <data name="Compare_Sound" xml:space="preserve">
+    <value>Zvuk</value>
+  </data>
+  <data name="Compare_Tables" xml:space="preserve">
+    <value>Tabule</value>
+  </data>
+  <data name="Compare_TrackTexts" xml:space="preserve">
+    <value>Texty koleje na tabulích</value>
+  </data>
+  <data name="Compare_Catalog" xml:space="preserve">
+    <value>Katalogová tabule</value>
+  </data>
+  <data name="Compare_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Compare_RecordCount" xml:space="preserve">
+    <value>Počet záznamů</value>
+  </data>
+  <data name="Compare_Comment" xml:space="preserve">
+    <value>Poznámka</value>
+  </data>
+  <data name="Compare_View" xml:space="preserve">
+    <value>Zobrazení</value>
+  </data>
+  <data name="Compare_Flags" xml:space="preserve">
+    <value>Příznaky</value>
+  </data>
+  <data name="Compare_Records" xml:space="preserve">
+    <value>Záznamy</value>
+  </data>
+  <data name="Compare_Manufacturer" xml:space="preserve">
+    <value>Výrobce</value>
+  </data>
+  <data name="Compare_Items" xml:space="preserve">
+    <value>Položky</value>
+  </data>
+  <data name="Compare_Code" xml:space="preserve">
+    <value>Kód</value>
+  </data>
+  <data name="Compare_CodeLines" xml:space="preserve">
+    <value>{0} řádků</value>
+  </data>
+  <data name="Compare_CodeChanged" xml:space="preserve">
+    <value>{0} řádků, změněný obsah</value>
+  </data>
+  <data name="Compare_Realizations" xml:space="preserve">
+    <value>Realizace</value>
+  </data>
+  <data name="Compare_Char" xml:space="preserve">
+    <value>Znak</value>
+  </data>
+  <data name="Compare_Saved" xml:space="preserve">
+    <value>{0} (uložený)</value>
+  </data>
+  <data name="Compare_Open" xml:space="preserve">
+    <value>{0} (otevřený)</value>
+  </data>
+  <data name="Compare_Folder" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Cmd_Compare" xml:space="preserve">
+    <value>Porovnat grafikony</value>
+  </data>
+  <data name="Cmd_ViewCompare" xml:space="preserve">
+    <value>Porovnání grafikonů</value>
+  </data>
+  <data name="Panel_Compare" xml:space="preserve">
+    <value>Porovnání</value>
+  </data>
+  <data name="Compare_SelectFolder" xml:space="preserve">
+    <value>Vyberte složku grafikonu, se kterým se má otevřený grafikon porovnat.</value>
+  </data>
+  <data name="Compare_NotGrafikon" xml:space="preserve">
+    <value>Ve složce {0} není grafikon INISS.</value>
+  </data>
 </root>

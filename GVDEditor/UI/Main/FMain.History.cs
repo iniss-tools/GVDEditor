@@ -75,10 +75,12 @@ internal partial class FMain : IAgentHost
             if (_history.IsSaved)
                 DataSaved = true;
         }
-        // oprava z panela analyzy jeho vysledok neznehodnoti, ina uprava grafikonu ano
-        else if (label != Resources.History_Analysis)
+        // oprava z panela analyzy jeho vysledok neznehodnoti, ina uprava grafikonu ano; porovnanie kazda
+        else
         {
-            _analysisView.MarkStale();
+            if (label != Resources.History_Analysis)
+                _analysisView.MarkStale();
+            _compareView.MarkStale();
         }
         UpdateHistoryUi();
     }
@@ -166,6 +168,7 @@ internal partial class FMain : IAgentHost
         if (row >= 0 && row < dgvTrains.RowCount && column >= 0 && dgvTrains.Columns[column].Visible)
             dgvTrains.CurrentCell = dgvTrains.Rows[row].Cells[column];
         _analysisView.MarkStale();
+        _compareView.MarkStale();
     }
 
     /// <summary>Popisy prikazov a tlacidiel Spat a Znova podla historie.</summary>

@@ -353,6 +353,7 @@ internal partial class FMain
     private void CloseGrafikon()
     {
         _analysisView.Clear();
+        _compareView.Clear();
         ClearHistory();
         _prechod = true;
         _ctx.CloseDocument();
@@ -493,6 +494,9 @@ internal partial class FMain
 
         DataSaved = true;
         _history?.MarkSaved();
+        // porovnanie s ulozenym stavom uz ukazuje zmeny, ktore su ulozene
+        if (_compareSource?.IsSaved == true)
+            _compareView.MarkStale();
         return true;
     }
 

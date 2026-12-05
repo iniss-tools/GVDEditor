@@ -11,7 +11,12 @@ using GVDEditor.Domain.Entities;
 using GVDEditor.Formats;
 using GVDEditor.Integration;
 using GVDEditor.TabTabEditor;
+using GVDEditor.Domain.Exchange;
 using GVDEditor.UI.Analysis;
+using GVDEditor.UI.Compare;
+using ToolsCore.Forms.Compare;
+using ToolsCore.Forms.Print;
+using ToolsCore.Iniss.Comparison;
 using GVDEditor.UI.Controls;
 using GVDEditor.UI.Dialogs;
 using GVDEditor.UI.EditTrain;
@@ -261,6 +266,7 @@ internal sealed class Shots(Program.Options options, string theme, List<string> 
             }, dispose: false);
             Program.Context.Document.TabTabs.Remove(emptyTab);
             gvdDir.GVD.EndValidData = endValidData;
+            CompareShots(main, gvdDir, express);
             // generátor s obdobím grafikonu a vygenerovaným poľom bitov
             var gvdInfo = gvdDir.GVD;
             const string sampleLimit = "ide v 1-5, nejde 24.XII., 31.XII.";
@@ -831,6 +837,66 @@ internal sealed class Shots(Program.Options options, string theme, List<string> 
                 new PlanRadeniaIssue(PlanRadeniaIssueKind.CarFixed, "8 5")),
             Proposal(r2, "za rušňom je radený vozeň druhej triedy číslo", "ide v 6,7", false, new PlanRadeniaIssue(PlanRadeniaIssueKind.MissingSound, "CISLO3/381"))
         ];
+    }
+
+    /// <summary>
+    /// Porovnanie grafikonov (okno vyberu a panel s vysledkom: neskorsi odchod rychlika a novy vlak oproti ulozenemu
+    /// stavu, po snimke sa vrati) a okno tlace zoznamu vlakov.
+    /// </summary>
+    private void CompareShots(FMain main, GVDDirectory gvdDir, Train express)
+    {
+        Shot("porovnanie-grafikonov/zdroj", () => new FCompareSource([.. Periods(main).Where(dir => dir != gvdDir)], null));
+
+        var trains = Program.Context.Document.Trains;
+        var departure = express.Departure;
+        express.Departure = departure?.AddMinutes(5);
+        var extra = new Train
+        {
+            Number = "523", Type = express.Type, Variant = -1, Name = express.Name, Routing = Routing.Vychadzajuci, Departure = new TimeOnly(16, 12),
+            Track = express.Track, Operator = express.Operator, DateLimitText = "", ZaciatokPlatnosti = express.ZaciatokPlatnosti,
+            KoniecPlatnosti = express.KoniecPlatnosti
+        };
+        trains.Add(extra);
+        var view = (CompareView)Field(main, "_compareView");
+        var panel = (ExDockPanel)Field(main, "_comparePanel");
+        var dock = (ExDockManager)Field(main, "_dock");
+        Shot("porovnanie-grafikonov/porovnanie", main, form =>
+        {
+            var prepare = form.GetType().GetMethod("PrepareCompare", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            dock.ShowPanel(panel);
+            _ = view.CompareAsync(() => (Func<CompareResult>?)prepare.Invoke(form, [new CompareSource(null, null, true)]));
+            Pump.Until(() => view.Comparison.IsCompleted);
+            Pump.Events();
+            if (view.Grid.Rows.Count > 0)
+                view.Grid.CurrentCell = view.Grid.Rows[0].Cells[2];
+            ((DataGridView)Field(form, "dgvTrains")).ClearSelection();
+        }, dispose: false);
+        trains.Remove(extra);
+        express.Departure = departure;
+        view.Clear();
+        dock.HidePanel(panel);
+
+        var gvd = gvdDir.GVD;
+        Shot("export-a-tlac-vlakov/tlac", () => new FPrintSheet(new SheetPrintRequest
+        {
+            Id = TrainListPrint.Id,
+            Title = string.Format(CultureInfo.CurrentCulture, Properties.Resources.TrainList_Title, gvd.ThisStation.Name),
+            Subtitle = string.Format(CultureInfo.CurrentCulture, Properties.Resources.TrainList_Subtitle,
+                gvd.StartValidTimeTable.ToString("d", CultureInfo.CurrentCulture), gvd.EndValidTimeTable.ToString("d", CultureInfo.CurrentCulture)),
+            Columns = TrainListPrint.Columns,
+            HiddenByDefault = TrainListPrint.HiddenByDefault,
+            Layouts = TrainListPrint.Layouts,
+            Day = new SheetPrintDay(Properties.Resources.TrainList_Day, gvd.StartValidTimeTable.AddDays(10)),
+            Build = (layout, day) => TrainListPrint.Build([.. trains], Program.Context.Workspace.TrainNames ?? [], layout, day)
+        }, () => Program.Context.Config, () => { }), form =>
+        {
+            Resize(form, 1180, 760);
+            // zoznam stlpcov sa kresli postupne - pockat, kym sa dokresli
+            var start = Environment.TickCount64;
+            Pump.Until(() => Environment.TickCount64 - start > 800);
+            ((Control)Field(form, "clbColumns")).Refresh();
+            Pump.Events();
+        });
     }
 
     private static List<GVDDirectory> Periods(FMain main) => ((IEnumerable<GVDDirectory>)Field(main, "_periods")).ToList();

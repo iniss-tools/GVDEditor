@@ -11910,5 +11910,869 @@ namespace GVDEditor.Properties {
                 return ResourceManager.GetString("FontPicker_PreviewOpenFailed", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Koľaj (odchod).
+        /// </summary>
+        internal static string ImportColumn_TrackDeparture {
+            get {
+                return ResourceManager.GetString("ImportColumn_TrackDeparture", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Výluka.
+        /// </summary>
+        internal static string ImportColumn_Lockout {
+            get {
+                return ResourceManager.GetString("ImportColumn_Lockout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MOs.
+        /// </summary>
+        internal static string ImportColumn_Motor {
+            get {
+                return ResourceManager.GetString("ImportColumn_Motor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Číslo.
+        /// </summary>
+        internal static string TrainTable_Number {
+            get {
+                return ResourceManager.GetString("TrainTable_Number", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Typ.
+        /// </summary>
+        internal static string TrainTable_Type {
+            get {
+                return ResourceManager.GetString("TrainTable_Type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Varianta.
+        /// </summary>
+        internal static string TrainTable_Variant {
+            get {
+                return ResourceManager.GetString("TrainTable_Variant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Názov.
+        /// </summary>
+        internal static string TrainTable_Name {
+            get {
+                return ResourceManager.GetString("TrainTable_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Príchod.
+        /// </summary>
+        internal static string TrainTable_Arrival {
+            get {
+                return ResourceManager.GetString("TrainTable_Arrival", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Odchod.
+        /// </summary>
+        internal static string TrainTable_Departure {
+            get {
+                return ResourceManager.GetString("TrainTable_Departure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Koľaj.
+        /// </summary>
+        internal static string TrainTable_Track {
+            get {
+                return ResourceManager.GetString("TrainTable_Track", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Koľaj odchodu.
+        /// </summary>
+        internal static string TrainTable_TrackDeparture {
+            get {
+                return ResourceManager.GetString("TrainTable_TrackDeparture", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dátumové obmedzenie.
+        /// </summary>
+        internal static string TrainTable_DateLimit {
+            get {
+                return ResourceManager.GetString("TrainTable_DateLimit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Platnosť od.
+        /// </summary>
+        internal static string TrainTable_ValidFrom {
+            get {
+                return ResourceManager.GetString("TrainTable_ValidFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Platnosť do.
+        /// </summary>
+        internal static string TrainTable_ValidTo {
+            get {
+                return ResourceManager.GetString("TrainTable_ValidTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dopravca.
+        /// </summary>
+        internal static string TrainTable_Operator {
+            get {
+                return ResourceManager.GetString("TrainTable_Operator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jazyky.
+        /// </summary>
+        internal static string TrainTable_Languages {
+            get {
+                return ResourceManager.GetString("TrainTable_Languages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Linka príchod.
+        /// </summary>
+        internal static string TrainTable_LineArrival {
+            get {
+                return ResourceManager.GetString("TrainTable_LineArrival", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Linka odchod.
+        /// </summary>
+        internal static string TrainTable_LineDeparture {
+            get {
+                return ResourceManager.GetString("TrainTable_LineDeparture", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Smerovanie.
+        /// </summary>
+        internal static string TrainTable_Routing {
+            get {
+                return ResourceManager.GetString("TrainTable_Routing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Všetky stanice.
+        /// </summary>
+        internal static string TrainTable_Stations {
+            get {
+                return ResourceManager.GetString("TrainTable_Stations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stanice krátke hlásenie.
+        /// </summary>
+        internal static string TrainTable_StationsShort {
+            get {
+                return ResourceManager.GetString("TrainTable_StationsShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stanice dlhé hlásenie.
+        /// </summary>
+        internal static string TrainTable_StationsLong {
+            get {
+                return ResourceManager.GetString("TrainTable_StationsLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Atribúty.
+        /// </summary>
+        internal static string TrainTable_Attributes {
+            get {
+                return ResourceManager.GetString("TrainTable_Attributes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Výluka.
+        /// </summary>
+        internal static string TrainTable_Lockout {
+            get {
+                return ResourceManager.GetString("TrainTable_Lockout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MOs.
+        /// </summary>
+        internal static string TrainTable_Motor {
+            get {
+                return ResourceManager.GetString("TrainTable_Motor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zo stanice.
+        /// </summary>
+        internal static string TrainList_From {
+            get {
+                return ResourceManager.GetString("TrainList_From", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do stanice.
+        /// </summary>
+        internal static string TrainList_To {
+            get {
+                return ResourceManager.GetString("TrainList_To", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trasa.
+        /// </summary>
+        internal static string TrainList_Route {
+            get {
+                return ResourceManager.GetString("TrainList_Route", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Všetky vlaky.
+        /// </summary>
+        internal static string TrainList_LayoutAll {
+            get {
+                return ResourceManager.GetString("TrainList_LayoutAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Príchody a odchody.
+        /// </summary>
+        internal static string TrainList_LayoutArrivalsDepartures {
+            get {
+                return ResourceManager.GetString("TrainList_LayoutArrivalsDepartures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Príchody.
+        /// </summary>
+        internal static string TrainList_Arrivals {
+            get {
+                return ResourceManager.GetString("TrainList_Arrivals", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Odchody.
+        /// </summary>
+        internal static string TrainList_Departures {
+            get {
+                return ResourceManager.GetString("TrainList_Departures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zoznam vlakov – {0}.
+        /// </summary>
+        internal static string TrainList_Title {
+            get {
+                return ResourceManager.GetString("TrainList_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Grafikon {0} – {1}.
+        /// </summary>
+        internal static string TrainList_Subtitle {
+            get {
+                return ResourceManager.GetString("TrainList_Subtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Len vlaky v deň.
+        /// </summary>
+        internal static string TrainList_Day {
+            get {
+                return ResourceManager.GetString("TrainList_Day", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vlaky.
+        /// </summary>
+        internal static string TrainTable_SheetName {
+            get {
+                return ResourceManager.GetString("TrainTable_SheetName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vlaky {0} {1}.
+        /// </summary>
+        internal static string TrainTable_FileName {
+            get {
+                return ResourceManager.GetString("TrainTable_FileName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exportovať vlaky do tabuľky.
+        /// </summary>
+        internal static string Cmd_ExportTrains {
+            get {
+                return ResourceManager.GetString("Cmd_ExportTrains", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tlačiť zoznam vlakov.
+        /// </summary>
+        internal static string Cmd_PrintTrains {
+            get {
+                return ResourceManager.GetString("Cmd_PrintTrains", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vlak.
+        /// </summary>
+        internal static string Compare_AreaTrain {
+            get {
+                return ResourceManager.GetString("Compare_AreaTrain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Varianta {0}: .
+        /// </summary>
+        internal static string Compare_VariantPrefix {
+            get {
+                return ResourceManager.GetString("Compare_VariantPrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Platnosť.
+        /// </summary>
+        internal static string Compare_Validity {
+            get {
+                return ResourceManager.GetString("Compare_Validity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Krátke hlásenie.
+        /// </summary>
+        internal static string Compare_ShortReport {
+            get {
+                return ResourceManager.GetString("Compare_ShortReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dlhé hlásenie.
+        /// </summary>
+        internal static string Compare_LongReport {
+            get {
+                return ResourceManager.GetString("Compare_LongReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vlastnosti.
+        /// </summary>
+        internal static string Compare_Attributes {
+            get {
+                return ResourceManager.GetString("Compare_Attributes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodatky.
+        /// </summary>
+        internal static string Compare_Additions {
+            get {
+                return ResourceManager.GetString("Compare_Additions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Radenie.
+        /// </summary>
+        internal static string Compare_Radenie {
+            get {
+                return ResourceManager.GetString("Compare_Radenie", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text na tabuli {0}.
+        /// </summary>
+        internal static string Compare_BoardText {
+            get {
+                return ResourceManager.GetString("Compare_BoardText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to áno.
+        /// </summary>
+        internal static string Compare_Yes {
+            get {
+                return ResourceManager.GetString("Compare_Yes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Medzištátny.
+        /// </summary>
+        internal static string Compare_FlagInternational {
+            get {
+                return ResourceManager.GetString("Compare_FlagInternational", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Miestenkový.
+        /// </summary>
+        internal static string Compare_FlagReservation {
+            get {
+                return ResourceManager.GetString("Compare_FlagReservation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mimoriadny.
+        /// </summary>
+        internal static string Compare_FlagExtra {
+            get {
+                return ResourceManager.GetString("Compare_FlagExtra", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Diaľkový.
+        /// </summary>
+        internal static string Compare_FlagLongDistance {
+            get {
+                return ResourceManager.GetString("Compare_FlagLongDistance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Iba lôž./leh..
+        /// </summary>
+        internal static string Compare_FlagSleeper {
+            get {
+                return ResourceManager.GetString("Compare_FlagSleeper", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nízkopodlažný.
+        /// </summary>
+        internal static string Compare_FlagLowFloor {
+            get {
+                return ResourceManager.GetString("Compare_FlagLowFloor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prestup.
+        /// </summary>
+        internal static string Compare_FlagTransfer {
+            get {
+                return ResourceManager.GetString("Compare_FlagTransfer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Príznak O.
+        /// </summary>
+        internal static string Compare_FlagO {
+            get {
+                return ResourceManager.GetString("Compare_FlagO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Koľaj.
+        /// </summary>
+        internal static string Compare_AreaTrack {
+            get {
+                return ResourceManager.GetString("Compare_AreaTrack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nástupište.
+        /// </summary>
+        internal static string Compare_AreaPlatform {
+            get {
+                return ResourceManager.GetString("Compare_AreaPlatform", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dopravca.
+        /// </summary>
+        internal static string Compare_AreaOperator {
+            get {
+                return ResourceManager.GetString("Compare_AreaOperator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vlastná stanica.
+        /// </summary>
+        internal static string Compare_AreaStation {
+            get {
+                return ResourceManager.GetString("Compare_AreaStation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jazyk hlásení.
+        /// </summary>
+        internal static string Compare_AreaLanguage {
+            get {
+                return ResourceManager.GetString("Compare_AreaLanguage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fyzická tabuľa.
+        /// </summary>
+        internal static string Compare_AreaPhysical {
+            get {
+                return ResourceManager.GetString("Compare_AreaPhysical", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Logická tabuľa.
+        /// </summary>
+        internal static string Compare_AreaLogical {
+            get {
+                return ResourceManager.GetString("Compare_AreaLogical", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Katalógová tabuľa.
+        /// </summary>
+        internal static string Compare_AreaCatalog {
+            get {
+                return ResourceManager.GetString("Compare_AreaCatalog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TabTab.
+        /// </summary>
+        internal static string Compare_AreaTabTab {
+            get {
+                return ResourceManager.GetString("Compare_AreaTabTab", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text na tabuliach.
+        /// </summary>
+        internal static string Compare_AreaTableText {
+            get {
+                return ResourceManager.GetString("Compare_AreaTableText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Typ hlásenia.
+        /// </summary>
+        internal static string Compare_AreaReportType {
+            get {
+                return ResourceManager.GetString("Compare_AreaReportType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stavový diagram.
+        /// </summary>
+        internal static string Compare_AreaStateDgm {
+            get {
+                return ResourceManager.GetString("Compare_AreaStateDgm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Celý názov.
+        /// </summary>
+        internal static string Compare_FullName {
+            get {
+                return ResourceManager.GetString("Compare_FullName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nástupište.
+        /// </summary>
+        internal static string Compare_Platform {
+            get {
+                return ResourceManager.GetString("Compare_Platform", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zvuk.
+        /// </summary>
+        internal static string Compare_Sound {
+            get {
+                return ResourceManager.GetString("Compare_Sound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tabule.
+        /// </summary>
+        internal static string Compare_Tables {
+            get {
+                return ResourceManager.GetString("Compare_Tables", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Texty koľaje na tabuliach.
+        /// </summary>
+        internal static string Compare_TrackTexts {
+            get {
+                return ResourceManager.GetString("Compare_TrackTexts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Katalógová tabuľa.
+        /// </summary>
+        internal static string Compare_Catalog {
+            get {
+                return ResourceManager.GetString("Compare_Catalog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Port.
+        /// </summary>
+        internal static string Compare_Port {
+            get {
+                return ResourceManager.GetString("Compare_Port", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Počet záznamov.
+        /// </summary>
+        internal static string Compare_RecordCount {
+            get {
+                return ResourceManager.GetString("Compare_RecordCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poznámka.
+        /// </summary>
+        internal static string Compare_Comment {
+            get {
+                return ResourceManager.GetString("Compare_Comment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zobrazenie.
+        /// </summary>
+        internal static string Compare_View {
+            get {
+                return ResourceManager.GetString("Compare_View", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Príznaky.
+        /// </summary>
+        internal static string Compare_Flags {
+            get {
+                return ResourceManager.GetString("Compare_Flags", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Záznamy.
+        /// </summary>
+        internal static string Compare_Records {
+            get {
+                return ResourceManager.GetString("Compare_Records", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Výrobca.
+        /// </summary>
+        internal static string Compare_Manufacturer {
+            get {
+                return ResourceManager.GetString("Compare_Manufacturer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Položky.
+        /// </summary>
+        internal static string Compare_Items {
+            get {
+                return ResourceManager.GetString("Compare_Items", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kód.
+        /// </summary>
+        internal static string Compare_Code {
+            get {
+                return ResourceManager.GetString("Compare_Code", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} riadkov.
+        /// </summary>
+        internal static string Compare_CodeLines {
+            get {
+                return ResourceManager.GetString("Compare_CodeLines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} riadkov, zmenený obsah.
+        /// </summary>
+        internal static string Compare_CodeChanged {
+            get {
+                return ResourceManager.GetString("Compare_CodeChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Realizácie.
+        /// </summary>
+        internal static string Compare_Realizations {
+            get {
+                return ResourceManager.GetString("Compare_Realizations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Znak.
+        /// </summary>
+        internal static string Compare_Char {
+            get {
+                return ResourceManager.GetString("Compare_Char", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} (uložený).
+        /// </summary>
+        internal static string Compare_Saved {
+            get {
+                return ResourceManager.GetString("Compare_Saved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} (otvorený).
+        /// </summary>
+        internal static string Compare_Open {
+            get {
+                return ResourceManager.GetString("Compare_Open", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} ({1}).
+        /// </summary>
+        internal static string Compare_Folder {
+            get {
+                return ResourceManager.GetString("Compare_Folder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Porovnať grafikony.
+        /// </summary>
+        internal static string Cmd_Compare {
+            get {
+                return ResourceManager.GetString("Cmd_Compare", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Porovnanie.
+        /// </summary>
+        internal static string Cmd_ViewCompare {
+            get {
+                return ResourceManager.GetString("Cmd_ViewCompare", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Porovnanie.
+        /// </summary>
+        internal static string Panel_Compare {
+            get {
+                return ResourceManager.GetString("Panel_Compare", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vyberte priečinok grafikonu, s ktorým sa má otvorený grafikon porovnať..
+        /// </summary>
+        internal static string Compare_SelectFolder {
+            get {
+                return ResourceManager.GetString("Compare_SelectFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to V priečinku {0} nie je grafikon INISS..
+        /// </summary>
+        internal static string Compare_NotGrafikon {
+            get {
+                return ResourceManager.GetString("Compare_NotGrafikon", resourceCulture);
+            }
+        }
     }
 }
