@@ -9,6 +9,10 @@ namespace GVDEditor.Domain.Analysis.Problems;
 /// </summary>
 internal sealed class StateDgmMissing(string dir, AnalysisScope scope) : IProblem
 {
+    public string Code => ProblemCodes.StateDgmMissing;
+
+    public string Location => Resources.Analyzer_Loc_StateDgm;
+
     public string Text => Resources.Analyzer_StateDgmMissing;
 
     public string Solution => Resources.Analyzer_StateDgmMissing_Fix;

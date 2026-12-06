@@ -18,7 +18,6 @@ internal static class GvdCommands
     public static CommandInfo ExportTrains => new("ExportTrains", Resources.Cmd_ExportTrains, Shortcut.None);
     public static CommandInfo PrintTrains => new("PrintTrains", Resources.Cmd_PrintTrains, Shortcut.None);
     public static CommandInfo Save => new("Save", Resources.Cmd_Save, Shortcut.CtrlS);
-    public static CommandInfo Analyze => new("Analyze", Resources.Cmd_Analyze, Shortcut.CtrlShiftA);
     public static CommandInfo Compare => new("CompareGVD", Resources.Cmd_Compare, Shortcut.None);
 
     public static CommandInfo ViewAnalysis => new("ViewAnalysis", Resources.Cmd_ViewAnalysis, Shortcut.None);
@@ -117,7 +116,7 @@ internal static class GvdCommands
     /// </summary>
     public static IReadOnlyList<CommandInfo> All =>
     [
-        New, Open, ImportGvd, ImportData, ImportElis, ExportTrains, ExportIniss2, Save, PrintTrains, Analyze, Compare,
+        New, Open, ImportGvd, ImportData, ImportElis, ExportTrains, ExportIniss2, Save, PrintTrains, Compare,
         Undo, Redo, AddTrain, EditTrain, DeleteTrains, DuplicateTrain,
         ViewAnalysis, ViewCompare, ResetLayout,
         LocalSettings, GlobalSettings, AppSettings,

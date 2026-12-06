@@ -16,7 +16,11 @@ internal class UnusedTabTab : IProblem
 
     private TableTabTab TabTab { get; }
 
-    public string Text => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_TabTabUnused, TabTab.Key);
+    public string Code => ProblemCodes.UnusedTabTab;
+
+    public string Location => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_TabTab, TabTab.Key);
+
+    public string Text => Resources.Analyzer_TabTabUnused;
 
     public string Solution => Resources.Analyzer_TabTabUnused_Fix;
 

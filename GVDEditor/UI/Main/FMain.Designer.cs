@@ -132,7 +132,6 @@ namespace GVDEditor.UI.Main
             toolStripSeparator3 = new ToolStripSeparator();
             tsmiSave = new IconToolStripMenuItem();
             toolStripSeparator18 = new ToolStripSeparator();
-            tsmiAnalyze = new IconToolStripMenuItem();
             tsmiCompare = new IconToolStripMenuItem();
             tsmiUpravit = new ToolStripMenuItem();
             tsmiView = new ToolStripMenuItem();
@@ -197,11 +196,7 @@ namespace GVDEditor.UI.Main
             toolMenu = new ToolStrip();
             tsbSave = new IconToolStripButton();
             tsbOpen = new IconToolStripButton();
-            tsbImport = new IconToolStripSplitButton();
-            tsmimImportData = new ToolStripMenuItem();
-            tsmimImportGVD = new ToolStripMenuItem();
-            tsmimImportELIS = new ToolStripMenuItem();
-            tssbRecentDirs = new IconToolStripSplitButton();
+            tssbRecentDirs = new IconToolStripDropDownButton();
             tssbUndo = new IconToolStripSplitButton();
             tssbRedo = new IconToolStripSplitButton();
             toolStripSeparator21 = new ToolStripSeparator();
@@ -340,7 +335,7 @@ namespace GVDEditor.UI.Main
             // 
             // tsmiSubor
             // 
-            tsmiSubor.DropDownItems.AddRange(new ToolStripItem[] { tsmiNew, toolStripSeparator6, tsmiOpen, tsmiRecent, toolStripSeparator4, tsmiImport, tsmiExport, toolStripSeparator3, tsmiSave, tsmiPrintTrains, toolStripSeparator18, tsmiAnalyze, tsmiCompare });
+            tsmiSubor.DropDownItems.AddRange(new ToolStripItem[] { tsmiNew, toolStripSeparator6, tsmiOpen, tsmiRecent, toolStripSeparator4, tsmiImport, tsmiExport, toolStripSeparator3, tsmiSave, tsmiPrintTrains, toolStripSeparator18, tsmiCompare });
             tsmiSubor.Name = "tsmiSubor";
             resources.ApplyResources(tsmiSubor, "tsmiSubor");
             // 
@@ -434,12 +429,6 @@ namespace GVDEditor.UI.Main
             // 
             toolStripSeparator18.Name = "toolStripSeparator18";
             resources.ApplyResources(toolStripSeparator18, "toolStripSeparator18");
-            // 
-            // tsmiAnalyze
-            // 
-            resources.ApplyResources(tsmiAnalyze, "tsmiAnalyze");
-            tsmiAnalyze.Name = "tsmiAnalyze";
-            tsmiAnalyze.IconName = "document-search";
             // 
             // tsmiCompare
             // 
@@ -784,8 +773,9 @@ namespace GVDEditor.UI.Main
             // toolMenu
             // 
             toolMenu.BackColor = SystemColors.MenuBar;
+            toolMenu.GripStyle = ToolStripGripStyle.Hidden;
             toolMenu.ImageScalingSize = new Size(20, 20);
-            toolMenu.Items.AddRange(new ToolStripItem[] { tsbSave, tsbOpen, tsbImport, tssbRecentDirs, tsbAddGVD, toolStripSeparator12, tssbUndo, tssbRedo, toolStripSeparator21, tsbAddTrain, tsbEditTrain, tsbDeleteTrain, tsbCopyTrain, toolStripSeparator10, tsbStanica, tsbGlobalSettings, toolStripSeparator11, tsbAppSettings, tsbInformation, toolStripSeparator13, toolStripLabel1, tscbStanica, toolStripLabel2, tscbObdobie, toolStripSeparator7, tssbStartINISS, tsbKillINISS, tsbShutdownINISS, tsbRestartINISS, toolStripSeparator19, tsbDatObm });
+            toolMenu.Items.AddRange(new ToolStripItem[] { tsbSave, tsbOpen, tssbRecentDirs, tsbAddGVD, toolStripSeparator12, tssbUndo, tssbRedo, toolStripSeparator21, tsbAddTrain, tsbEditTrain, tsbDeleteTrain, tsbCopyTrain, toolStripSeparator10, tsbStanica, tsbGlobalSettings, toolStripSeparator11, tsbAppSettings, tsbInformation, toolStripSeparator13, toolStripLabel1, tscbStanica, toolStripLabel2, tscbObdobie, toolStripSeparator7, tssbStartINISS, tsbKillINISS, tsbShutdownINISS, tsbRestartINISS, toolStripSeparator19, tsbDatObm });
             resources.ApplyResources(toolMenu, "toolMenu");
             toolMenu.Name = "toolMenu";
             // 
@@ -802,29 +792,6 @@ namespace GVDEditor.UI.Main
             tsbOpen.IconName = "folder-open";
             resources.ApplyResources(tsbOpen, "tsbOpen");
             tsbOpen.Name = "tsbOpen";
-            // 
-            // tsbImport
-            // 
-            tsbImport.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            tsbImport.DropDownItems.AddRange(new ToolStripItem[] { tsmimImportData, tsmimImportGVD, tsmimImportELIS });
-            tsbImport.IconName = "import";
-            resources.ApplyResources(tsbImport, "tsbImport");
-            tsbImport.Name = "tsbImport";
-            // 
-            // tsmimImportData
-            // 
-            tsmimImportData.Name = "tsmimImportData";
-            resources.ApplyResources(tsmimImportData, "tsmimImportData");
-            // 
-            // tsmimImportGVD
-            // 
-            tsmimImportGVD.Name = "tsmimImportGVD";
-            resources.ApplyResources(tsmimImportGVD, "tsmimImportGVD");
-            // 
-            // tsmimImportELIS
-            // 
-            tsmimImportELIS.Name = "tsmimImportELIS";
-            resources.ApplyResources(tsmimImportELIS, "tsmimImportELIS");
             // 
             // tssbUndo
             // 
@@ -2303,7 +2270,7 @@ namespace GVDEditor.UI.Main
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
         private DataGridViewComboBoxColumn dataGridViewComboBoxColumn1;
         private DataGridViewComboBoxColumn dataGridViewComboBoxColumn2;
-        private IconToolStripSplitButton tssbRecentDirs;
+        private IconToolStripDropDownButton tssbRecentDirs;
         private ToolStripMenuItem tsmiChangelog;
         private ToolStripMenuItem tsmiCheckUpdates;
         private ToolStripMenuItem tsmiShowLogs;
@@ -2327,7 +2294,6 @@ namespace GVDEditor.UI.Main
         private DataGridViewComboBoxColumn dataGridViewComboBoxColumn10;
         private ToolStripSeparator toolStripSeparator4;
         private IconToolStripMenuItem tsmiImport;
-        private IconToolStripSplitButton tsbImport;
         private IconToolStripMenuItem tsmiAppSettings;
         private ToolStripSeparator toolStripSeparator5;
         private ToolStripMenuItem tsmiImportData;
@@ -2336,10 +2302,7 @@ namespace GVDEditor.UI.Main
         private ToolStripMenuItem tsmiExportIniss2;
         private IconToolStripMenuItem tsmiExportTrains;
         private IconToolStripMenuItem tsmiPrintTrains;
-        private ToolStripMenuItem tsmimImportData;
-        private ToolStripMenuItem tsmimImportGVD;
         private ToolStripMenuItem tsmiImportELIS;
-        private ToolStripMenuItem tsmimImportELIS;
         private OpenFileDialog dOpenELIS;
         private StatusStrip statusStrip;
         private ToolStripStatusLabel tsslTrainCountWithVariants;
@@ -2429,7 +2392,6 @@ namespace GVDEditor.UI.Main
         private ToolStripSeparator toolStripSeparator17;
         private IconToolStripMenuItem tsmiTabTabEditor;
         private ToolStripSeparator toolStripSeparator18;
-        private IconToolStripMenuItem tsmiAnalyze;
         private IconToolStripMenuItem tsmiCompare;
         private IconToolStripButton tsbShutdownINISS;
         private IconToolStripMenuItem tsmimShutdownINISS;

@@ -31,6 +31,7 @@ internal partial class FMain : IAgentHost
         _changeLabel = null;
         _history = new GrafikonHistory(() => GrafikonState.Capture(_ctx.Document, _ctx.Directory), saved);
         UpdateHistoryUi();
+        _analysisView.Changed();
     }
 
     /// <summary>Zavrety grafikon - nic sa neda vratit.</summary>
@@ -75,11 +76,10 @@ internal partial class FMain : IAgentHost
             if (_history.IsSaved)
                 DataSaved = true;
         }
-        // oprava z panela analyzy jeho vysledok neznehodnoti, ina uprava grafikonu ano; porovnanie kazda
+        // analyza sa zopakuje po kazdej uprave (aj po oprave z panela - ukaze jej dosledky), porovnanie zastara
         else
         {
-            if (label != Resources.History_Analysis)
-                _analysisView.MarkStale();
+            _analysisView.Changed();
             _compareView.MarkStale();
         }
         UpdateHistoryUi();
@@ -167,7 +167,7 @@ internal partial class FMain : IAgentHost
             RefreshStationAndPeriod(dir, oldStation, oldPeriod);
         if (row >= 0 && row < dgvTrains.RowCount && column >= 0 && dgvTrains.Columns[column].Visible)
             dgvTrains.CurrentCell = dgvTrains.Rows[row].Cells[column];
-        _analysisView.MarkStale();
+        _analysisView.Changed();
         _compareView.MarkStale();
     }
 

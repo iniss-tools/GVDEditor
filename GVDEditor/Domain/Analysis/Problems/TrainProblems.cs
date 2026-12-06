@@ -10,12 +10,15 @@ namespace GVDEditor.Domain.Analysis.Problems;
 /// </summary>
 internal sealed class TrainProblems(Train train, List<TrainRules.Problem> problems, string? homeStationId, AnalysisScope scope) : IProblem
 {
+    public string Code => ProblemCodes.InvalidTrain;
+
+    public string Location => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_Train, TrainRules.Label(train));
+
     public string Text
     {
         get
         {
-            var first = problems.OrderBy(p => p.IsWarning).First();
-            var text = string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Train, TrainRules.Label(train), first.Message);
+            var text = problems.OrderBy(p => p.IsWarning).First().Message;
             return problems.Count > 1 ? text + " " + string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_More, problems.Count - 1) : text;
         }
     }

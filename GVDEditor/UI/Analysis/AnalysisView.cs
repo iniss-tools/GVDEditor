@@ -1,25 +1,47 @@
+﻿using System.ComponentModel;
 using System.Globalization;
 using GVDEditor.Domain.Analysis;
 using GVDEditor.Properties;
 using Serilog;
-using ToolsCore.Icons;
+using ToolsCore.Forms.Problems;
 using ToolsCore.Tools;
 
 namespace GVDEditor.UI.Analysis;
 
 /// <summary>
-/// Panel Problemy (analyza grafikonu) v hlavnom okne (ako Zoznam chyb vo Visual Studiu): problemy otvoreneho grafikonu s filtrami
-/// zavaznosti, opakovanie analyzy a oprava vybraneho problemu (aj dvojklikom alebo Enterom). Analyza bezi na pozadi
-/// s priebehom v paneli nastrojov. Po zmene grafikonu mimo panela vysledok zastara (<see cref="MarkStale" />) a opravy
-/// su nedostupne, kym analyza nebezi znova - problemy by mohli patrit uz neexistujucim udajom.
+/// Panel Problemy (analyza grafikonu) v hlavnom okne: spolocny panel ToolsCore s problemami otvoreneho grafikonu.
+/// Problem, ktory sa opravuje v okne (vlak, lokalne nastavenia, TabTab…), otvori Prejst na miesto (aj dvojklik
+/// a Enter); problem, ktory program opravi sam, opravi Opravit. Analyza bezi sama na pozadi chvilu po zmene grafikonu
+/// (<see cref="Changed" />), skryty panel ju odlozi az do zobrazenia (<see cref="Active" />). Zmena pocas analyzy jej
+/// vysledok zahodi a analyza bezi znova - zoznam nikdy neukaze starsi stav grafikonu ako platny. Kym zoznam nezodpoveda
+/// grafikonu, opravy su nedostupne - problemy by mohli patrit uz neexistujucim udajom.
 /// </summary>
-internal partial class AnalysisView : UserControl
+internal sealed class AnalysisView : ProblemsView
 {
-    private readonly Func<Task<List<IProblem>>?> _analyze;
+    // analyza az po chvili bez dalsej zmeny (pisanie v tabulke, viac krokov za sebou)
+    private const int Delay = 500;
+
+    // priebeh az pri dlhsej analyze - kratka by panel nastrojov len rozblikala
+    private const int ProgressDelay = 400;
+
+    private readonly Func<IProgress<int>, Task<List<IProblem>>?> _analyze;
     private readonly Action<IProblem> _fixed;
-    private List<IProblem> _problems = [];
-    private bool _analyzed;
-    private bool _stale;
+    private readonly System.Windows.Forms.Timer _delay = new() { Interval = Delay };
+    private readonly System.Windows.Forms.Timer _progressDelay = new() { Interval = ProgressDelay };
+    private readonly Progress<int> _progress;
+    private int _percent;
+    private bool _showProgress;
+
+    // poradie zmeny grafikonu - analyza, ktora zacala pred poslednou zmenou, vysledok zahodi
+    private int _version;
+
+    // grafikon sa od posledneho vysledku zmenil
+    private bool _pending;
+
+    // cas po zmene uplynul pocas analyzy - po jej skonceni sa zopakuje
+    private bool _rerun;
+    private bool _running;
+    private bool _active = true;
     private Task _analysis = Task.CompletedTask;
 
     /// <param name="analyze">
@@ -28,18 +50,39 @@ internal partial class AnalysisView : UserControl
     /// <param name="fixed">oprava problemu prebehla (hlavne okno oznaci grafikon ako zmeneny)</param>
     public AnalysisView(Func<IProgress<int>, Task<List<IProblem>>?> analyze, Action<IProblem> @fixed)
     {
+        _analyze = analyze;
         _fixed = @fixed;
-        InitializeComponent();
-        dgvResults.AutoGenerateColumns = false;
-        var progress = new Progress<int>(percent => tspbProgress.Value = Math.Clamp(percent, 0, 100));
-        _analyze = () => analyze(progress);
-        ShowProblems([]);
+        CanNavigate = true;
+        CanFix = true;
+        NavigateEnabled = row => Ready && ((ProblemRow)row).OpensPlace;
+        FixEnabled = row => Ready && !((ProblemRow)row).OpensPlace;
+        NavigateRequested += (_, e) => Open(((ProblemRow)e.Row).Problem);
+        FixRequested += (_, e) => Repair(((ProblemRow)e.Row).Problem);
+
+        _progress = new Progress<int>(percent =>
+        {
+            _percent = percent;
+            if (_showProgress)
+                ShowProgress(percent);
+        });
+        _progressDelay.Tick += (_, _) =>
+        {
+            _progressDelay.Stop();
+            _showProgress = _running;
+            if (_showProgress)
+                ShowProgress(_percent);
+        };
+        _delay.Tick += (_, _) =>
+        {
+            // otvorene okno (napr. lokalne nastavenia) moze grafikon prave menit - analyza az po jeho zatvoreni
+            if (Application.OpenForms.Cast<Form>().Any(form => form.Modal))
+                return;
+            _ = AnalyzeAsync();
+        };
     }
 
-    /// <summary>
-    /// Tabulka problemov (sirky a poradie stlpcov si pamata hlavne okno).
-    /// </summary>
-    public DataGridView Grid => dgvResults;
+    // zoznam zodpoveda grafikonu - problemy starsieho stavu by mohli patrit uz neexistujucim udajom
+    private bool Ready => !_pending && !_running;
 
     /// <summary>
     /// Prebiehajuca alebo posledna analyza (harness snimok na nu caka).
@@ -47,206 +90,203 @@ internal partial class AnalysisView : UserControl
     public Task Analysis => _analysis;
 
     /// <summary>
-    /// Pocet problemov podla zavaznosti (vratane skrytych filtrom).
+    /// Panel je zobrazeny. Skryty panel analyzu odlozi, po zobrazeni analyzuje hned, ak sa grafikon medzitym zmenil.
     /// </summary>
-    public int Count(ProblemType type) => _problems.Count(problem => problem.ProblemType == type);
+    [Browsable(false)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool Active
+    {
+        get => _active;
+        set
+        {
+            _active = value;
+            if (!value)
+                _delay.Stop();
+            else if (_pending && !_delay.Enabled)
+                _ = AnalyzeAsync();
+        }
+    }
 
     /// <summary>
-    /// Spusti analyzu, ak uz nebezi.
+    /// Grafikon sa zmenil (aj otvorenie, ulozenie a navrat do programu - subory mohol zmenit iny program): analyza po
+    /// chvili bez dalsej zmeny, pri skrytom paneli az po zobrazeni. Opravy su dovtedy nedostupne.
+    /// </summary>
+    public void Changed()
+    {
+        _version++;
+        _pending = true;
+        UpdateActions();
+        _delay.Stop();
+        if (_active)
+            _delay.Start();
+    }
+
+    /// <summary>
+    /// Iny alebo ziadny grafikon - problemy predchadzajuceho sa zahodia aj s vysledkom beziacej analyzy.
+    /// </summary>
+    public void Reset()
+    {
+        _version++;
+        _pending = false;
+        _rerun = false;
+        _delay.Stop();
+        StatusText = "";
+        Clear();
+        UpdateActions();
+    }
+
+    /// <summary>
+    /// Analyzuje grafikon hned; ak analyza uz bezi a grafikon sa medzitym zmenil, po skonceni sa zopakuje.
     /// </summary>
     public Task AnalyzeAsync()
     {
-        if (_analysis.IsCompleted)
+        _delay.Stop();
+        if (_running)
+            _rerun = true;
+        else
             _analysis = RunAsync();
         return _analysis;
     }
 
-    /// <summary>
-    /// Grafikon sa zmenil mimo panela - vysledok uz nemusi platit.
-    /// </summary>
-    public void MarkStale()
+    /// <inheritdoc />
+    protected override void Dispose(bool disposing)
     {
-        if (!_analyzed || _stale)
-            return;
-        _stale = true;
-        UpdateState();
-    }
+        if (disposing)
+        {
+            _delay.Dispose();
+            _progressDelay.Dispose();
+        }
 
-    /// <summary>
-    /// Iny alebo ziadny grafikon - problemy predchadzajuceho sa zahodia.
-    /// </summary>
-    public void Clear()
-    {
-        _analyzed = false;
-        _stale = false;
-        ShowProblems([]);
+        base.Dispose(disposing);
     }
 
     private async Task RunAsync()
     {
-        if (_analyze() is not { } analysis)
-        {
-            Clear();
-            return;
-        }
-
-        tsbAnalyze.Enabled = false;
-        tsbFix.Enabled = false;
-        tspbProgress.Value = 0;
-        tspbProgress.Visible = true;
-        tslStatus.Text = "";
-        UseWaitCursor = true;
+        _running = true;
+        _percent = 0;
+        UpdateActions();
+        _progressDelay.Start();
         try
         {
-            var problems = await analysis;
-            _analyzed = true;
-            _stale = false;
-            ShowProblems(problems);
-        }
-        catch (Exception e)
-        {
-            Log.Error(e, "Analyza grafikonu zlyhala");
-            Utils.ShowError(e.Message);
+            while (true)
+            {
+                _rerun = false;
+                var version = _version;
+                List<IProblem>? problems = null;
+                Exception? error = null;
+                try
+                {
+                    if (_analyze(_progress) is not { } analysis)
+                    {
+                        // ziadny grafikon
+                        _pending = false;
+                        ShowResult([]);
+                        return;
+                    }
+
+                    problems = await analysis;
+                }
+                catch (Exception e)
+                {
+                    error = e;
+                }
+
+                if (IsDisposed)
+                    return;
+                if (version != _version)
+                {
+                    // grafikon sa pocas analyzy zmenil (chyba mohla byt len nasledok zmeny) - vysledok neplati
+                    if (error is not null)
+                        Log.Debug(error, "Analyza grafikonu zmeneneho pocas behu zlyhala");
+                    if (_rerun)
+                        continue;
+                    return;
+                }
+
+                _pending = false;
+                if (error is null)
+                {
+                    ShowResult(problems!);
+                    return;
+                }
+
+                Log.Error(error, "Analyza grafikonu zlyhala");
+                ShowResult([]);
+                StatusText = string.Format(CultureInfo.CurrentCulture, Resources.Analysis_Failed, error.Message);
+                return;
+            }
         }
         finally
         {
-            UseWaitCursor = false;
-            tspbProgress.Visible = false;
-            tsbAnalyze.Enabled = true;
-            UpdateState();
+            _running = false;
+            _showProgress = false;
+            _progressDelay.Stop();
+            if (!IsDisposed)
+            {
+                ShowProgress(null);
+                UpdateActions();
+            }
         }
     }
 
-    private void ShowProblems(List<IProblem> problems)
+    private void ShowResult(List<IProblem> problems)
     {
-        _problems = problems;
-        tsbErrors.Text = string.Format(CultureInfo.CurrentCulture, Resources.Analysis_Errors, Count(ProblemType.Error));
-        tsbWarnings.Text = string.Format(CultureInfo.CurrentCulture, Resources.Analysis_Warnings, Count(ProblemType.Warning));
-        tsbInfos.Text = string.Format(CultureInfo.CurrentCulture, Resources.Analysis_Infos, Count(ProblemType.Hint));
-        Fill();
-        UpdateState();
+        StatusText = "";
+        ShowProblems(problems.Select(problem => new ProblemRow(problem)));
     }
 
-    // riadky podla filtrov, chyby na zaciatku; vybrany problem ostane vybrany, ak este je v zozname
-    private void Fill()
+    // otvori okno, v ktorom sa problem opravi
+    private void Open(IProblem problem)
     {
-        var selected = Selected;
-        var rows = _problems.Where(PassesFilter).OrderBy(Severity).ToList();
-        dgvResults.DataSource = rows;
-
-        var index = selected is null ? -1 : rows.IndexOf(selected);
-        if (index >= 0)
-            dgvResults.CurrentCell = dgvResults.Rows[index].Cells[cProblem.Index];
+        if (Run(problem) is FixResult.Done)
+            Done(problem);
         else
-            dgvResults.ClearSelection();
-        UpdateState();
+            Recheck(problem);
     }
 
-    private static int Severity(IProblem problem) => problem.ProblemType switch
+    // program problem opravi sam
+    private void Repair(IProblem problem)
     {
-        ProblemType.Error => 0,
-        ProblemType.Warning => 1,
-        _ => 2
-    };
-
-    private bool PassesFilter(IProblem problem) => problem.ProblemType switch
-    {
-        ProblemType.Error => tsbErrors.Checked,
-        ProblemType.Warning => tsbWarnings.Checked,
-        _ => tsbInfos.Checked
-    };
-
-    private IProblem? Selected => dgvResults.SelectedRows.Count > 0 ? dgvResults.SelectedRows[0].DataBoundItem as IProblem : null;
-
-    private void UpdateState()
-    {
-        tsbFix.Enabled = _analysis.IsCompleted && !_stale && Selected is not null;
-        if (!_analysis.IsCompleted)
+        var result = Run(problem);
+        if (result is FixResult.Done)
+        {
+            Done(problem);
             return;
-        tslStatus.Text = _stale ? Resources.Analysis_Stale : "";
+        }
+
+        // null = vynimka, uz je ohlasena
+        if (result is not null)
+            Utils.ShowWarning(Resources.Analyzer_NotFixed);
+        Recheck(problem);
     }
 
-    private void Repair(IProblem? problem)
+    // vysledok opravy; null = oprava spadla s vynimkou (ohlasena chybou)
+    private static FixResult? Run(IProblem problem)
     {
-        if (problem is null || _stale || !_analysis.IsCompleted)
-            return;
-
-        FixResult result;
-        Exception? error = null;
         try
         {
-            result = problem.FixProblem();
+            return problem.FixProblem();
         }
         catch (Exception e)
         {
-            Log.Error(e, "Oprava problemu analyzy {Problem} zlyhala", problem.Text);
-            error = e;
-            result = FixResult.Error;
-        }
-
-        switch (result)
-        {
-            case FixResult.Error:
-                Utils.ShowError(string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_FixError, error!.Message));
-                break;
-            case FixResult.NotSolved:
-                Utils.ShowWarning(Resources.Analyzer_NotFixed);
-                break;
-            case FixResult.Done:
-                Utils.ShowInfo(Resources.Analyzer_Fixed);
-                ShowProblems([.. _problems.Where(other => other != problem)]);
-                _fixed(problem);
-                break;
+            Log.Error(e, "Oprava problemu analyzy {Code} {Location} zlyhala", problem.Code, problem.Location);
+            Utils.ShowError(string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_FixError, e.Message));
+            return null;
         }
     }
 
-    private void dgvResults_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+    // hned bez opraveneho - analyza po zmene grafikonu ukaze aj dosledky opravy
+    private void Done(IProblem problem)
     {
-        if (e.RowIndex < 0 || dgvResults.Rows[e.RowIndex].DataBoundItem is not IProblem problem)
-            return;
-
-        var cell = dgvResults.Rows[e.RowIndex].Cells[e.ColumnIndex];
-        if (e.ColumnIndex == cSeverity.Index)
-        {
-            var (icon, tip) = problem.ProblemType switch
-            {
-                ProblemType.Error => ("status-error", Resources.Analyzer_Error),
-                ProblemType.Warning => ("status-warning", Resources.Analyzer_Warning),
-                _ => ("status-info", Resources.Analyzer_Info)
-            };
-            e.Value = IconImages.For(dgvResults, icon);
-            cell.ToolTipText = tip;
-        }
-        else if (e.ColumnIndex == cFix.Index)
-        {
-            (e.Value, cell.ToolTipText) = problem.FixType switch
-            {
-                FixType.Auto => (Resources.Analyzer_FixAuto, Resources.Analyzer_FixAuto_Tip),
-                FixType.SemiAuto => (Resources.Analyzer_FixSemi, Resources.Analyzer_FixSemi_Tip),
-                _ => (Resources.Analyzer_FixManual, Resources.Analyzer_FixManual_Tip)
-            };
-        }
+        ShowResult([.. Rows.Cast<ProblemRow>().Select(row => row.Problem).Where(other => other != problem)]);
+        _fixed(problem);
+        Recheck(problem);
     }
 
-    private void dgvResults_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
+    // okno mohlo zmenit aj udaje mimo grafikonu (stavovy diagram, nastavenia INISSu), ktore krok historie nezachyti
+    private void Recheck(IProblem problem)
     {
-        if (e.RowIndex >= 0)
-            Repair(dgvResults.Rows[e.RowIndex].DataBoundItem as IProblem);
+        if (!problem.ChangesGrafikon)
+            Changed();
     }
-
-    private void dgvResults_KeyDown(object? sender, KeyEventArgs e)
-    {
-        if (e.KeyCode != Keys.Enter)
-            return;
-        e.Handled = true;
-        Repair(Selected);
-    }
-
-    private void dgvResults_SelectionChanged(object? sender, EventArgs e) => UpdateState();
-
-    private void Filter_CheckedChanged(object? sender, EventArgs e) => Fill();
-
-    private async void tsbAnalyze_Click(object? sender, EventArgs e) => await AnalyzeAsync();
-
-    private void tsbFix_Click(object? sender, EventArgs e) => Repair(Selected);
 }

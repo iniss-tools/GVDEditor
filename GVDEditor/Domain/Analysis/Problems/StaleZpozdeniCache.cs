@@ -14,6 +14,10 @@ internal class StaleZpozdeniCache : IProblem
 
     private string CachePath { get; }
 
+    public string Code => ProblemCodes.StaleDelayCache;
+
+    public string Location => GvdFileConsts.FileZpozdeniDat;
+
     public string Text =>
         string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_ZpozdeniCacheOld, GvdFileConsts.FileZpozdeni, GvdFileConsts.FileZpozdeniDat);
 

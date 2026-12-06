@@ -22,15 +22,21 @@ internal class TabTabProblems : IProblem
 
     private TabTabValidationResult Result { get; }
 
+    // prve zistenie (chyby aj upozornenia, nie informacie) - ostatne ukaze editor TabTab
+    private TabTabDiagnostic First => Result.Diagnostics.First(d => d.Severity != ExprSeverity.Info);
+
+    public string Code => ProblemCodes.TabTabErrors;
+
+    public string Location => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_TabTabLine, TabTab.Key, First.LineIndex + 1);
+
     public string Text
     {
         get
         {
-            var first = Result.Diagnostics.First(d => d.Severity != ExprSeverity.Info);
             var counts = Result.ErrorCount > 0
                 ? string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_TabTab_pocet_chyb, Result.ErrorCount, Result.WarningCount)
                 : string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_TabTab_pocet_varovani, Result.WarningCount);
-            return string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_TabTabProblems, TabTab.Key, counts, first.LineIndex + 1, first.Message);
+            return string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_TabTabProblems, First.Message, counts);
         }
     }
 

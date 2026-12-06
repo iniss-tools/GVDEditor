@@ -31,14 +31,13 @@ internal partial class FMain
 
         Add(GvdCommands.New, ShowNewGVD, installation, tsmiNew, tsbAddGVD);
         Add(GvdCommands.Open, ShowOpenDir, null, tsmiOpen, tsbOpen);
-        Add(GvdCommands.ImportGvd, ShowImportGVD, installation, tsmiImportGVD, tsmimImportGVD);
-        Add(GvdCommands.ImportData, ShowImportData, grafikon, tsmiImportData, tsmimImportData);
-        Add(GvdCommands.ImportElis, ShowImportElis, grafikon, tsmiImportELIS, tsmimImportELIS);
+        Add(GvdCommands.ImportGvd, ShowImportGVD, installation, tsmiImportGVD);
+        Add(GvdCommands.ImportData, ShowImportData, grafikon, tsmiImportData);
+        Add(GvdCommands.ImportElis, ShowImportElis, grafikon, tsmiImportELIS);
         Add(GvdCommands.ExportTrains, ShowExportTrains, grafikon, tsmiExportTrains);
         Add(GvdCommands.ExportIniss2, ShowExportIniss2, grafikons, tsmiExportIniss2);
         Add(GvdCommands.Save, () => DoSave(), grafikon, tsmiSave, tsbSave);
         Add(GvdCommands.PrintTrains, ShowPrintTrains, grafikon, tsmiPrintTrains);
-        Add(GvdCommands.Analyze, ShowAnalyzeGVD, grafikon, tsmiAnalyze);
         Add(GvdCommands.Compare, ShowCompareGVD, grafikon, tsmiCompare);
         Add(GvdCommands.ViewAnalysis, () => _dock.ShowPanel(_analysisPanel), null, tsmiViewAnalysis);
         Add(GvdCommands.ViewCompare, () => _dock.ShowPanel(_comparePanel), null, tsmiViewCompare);
@@ -105,7 +104,6 @@ internal partial class FMain
 
         // rozbalovacie ponuky bez vlastneho prikazu
         tsmiImport.Enabled = HasInstallation;
-        tsbImport.Enabled = HasInstallation;
         tsmiExport.Enabled = HasGrafikons;
         tsmiUpravit.Enabled = HasGrafikon;
         tscbStanica.Enabled = HasGrafikons;

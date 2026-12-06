@@ -17,7 +17,11 @@ internal class TableWithoutSegments : IProblem
 
     private TableCatalog Table { get; }
 
-    public string Text => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_CatalogNoRows, Table.Key);
+    public string Code => ProblemCodes.CatalogWithoutRows;
+
+    public string Location => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_Item, Resources.Analyzer_ItemCatalog, Table.Key);
+
+    public string Text => Resources.Analyzer_CatalogNoRows;
 
     public string Solution => Resources.Analyzer_CatalogNoRows_Fix;
 

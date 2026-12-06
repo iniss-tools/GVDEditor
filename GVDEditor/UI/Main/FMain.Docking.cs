@@ -42,6 +42,12 @@ internal partial class FMain
         ResumeLayout(true);
 
         _defaultLayout = _dock.SaveLayout();
+        // skryty panel analyzu odlozi az do zobrazenia
+        _dock.PanelStateChanged += (_, e) =>
+        {
+            if (e.Panel == _analysisPanel)
+                _analysisView.Active = _analysisPanel.IsShown;
+        };
         GridColumns.Attach(_analysisView.Grid, "Problems", () => _ctx.Config, () => UI.Settings.SettingsWindow.SaveConfig(_ctx.Config));
         AttachCompareColumns();
     }
@@ -59,13 +65,6 @@ internal partial class FMain
         return Task.Run(() => Analyzer.FindProblems(gvd, scope, progress));
     }, AnalysisFixed);
 
-    // prikaz Analyzovat grafikon: zobrazi panel a spusti analyzu
-    private void ShowAnalyzeGVD()
-    {
-        _dock.ShowPanel(_analysisPanel);
-        _ = _analysisView.AnalyzeAsync();
-    }
-
     // opravy menia grafikon v pamati - bez oznacenia by sa pri zatvoreni bez otazky stratili
     private void AnalysisFixed(IProblem problem)
     {
@@ -75,7 +74,20 @@ internal partial class FMain
         _ctx.Document.Trains.ResetBindings();
     }
 
-    private void ResetLayout() => _dock.LoadLayout(_defaultLayout);
+    /// <inheritdoc />
+    protected override void WndProc(ref Message m)
+    {
+        base.WndProc(ref m);
+        // po navrate z ineho programu - subory grafikonu, stavovy diagram ci nastavenia INISSu mohol medzitym zmenit iny program
+        if (AppActivation.IsReturn(m) && _grafikonLoaded)
+            _analysisView.Changed();
+    }
+
+    private void ResetLayout()
+    {
+        _dock.LoadLayout(_defaultLayout);
+        _analysisView.Active = _analysisPanel.IsShown;
+    }
 
     // rozlozenie panelov sa uklada pri zatvoreni okna spolu s ostatnymi nastaveniami
     private void SaveDockLayout()

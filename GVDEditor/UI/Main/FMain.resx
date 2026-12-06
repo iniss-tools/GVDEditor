@@ -231,15 +231,6 @@
   <data name="toolStripSeparator18.Size" type="System.Drawing.Size, System.Drawing">
     <value>177, 6</value>
   </data>
-  <data name="tsmiAnalyze.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="tsmiAnalyze.Size" type="System.Drawing.Size, System.Drawing">
-    <value>180, 22</value>
-  </data>
-  <data name="tsmiAnalyze.Text" xml:space="preserve">
-    <value>Analyzovať grafikon</value>
-  </data>
   <data name="tsmiCompare.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
@@ -718,36 +709,6 @@
   <data name="tsbOpen.ToolTipText" xml:space="preserve">
     <value>Otvoriť...</value>
   </data>
-  <data name="tsmimImportData.Size" type="System.Drawing.Size, System.Drawing">
-    <value>161, 22</value>
-  </data>
-  <data name="tsmimImportData.Text" xml:space="preserve">
-    <value>Dáta...</value>
-  </data>
-  <data name="tsmimImportGVD.Size" type="System.Drawing.Size, System.Drawing">
-    <value>161, 22</value>
-  </data>
-  <data name="tsmimImportGVD.Text" xml:space="preserve">
-    <value>Grafikon...</value>
-  </data>
-  <data name="tsmimImportELIS.Size" type="System.Drawing.Size, System.Drawing">
-    <value>161, 22</value>
-  </data>
-  <data name="tsmimImportELIS.Text" xml:space="preserve">
-    <value>Z programu ELIS</value>
-  </data>
-  <data name="tsbImport.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="tsbImport.Size" type="System.Drawing.Size, System.Drawing">
-    <value>36, 24</value>
-  </data>
-  <data name="tsbImport.Text" xml:space="preserve">
-    <value>toolStripButton1</value>
-  </data>
-  <data name="tsbImport.ToolTipText" xml:space="preserve">
-    <value>Importovať</value>
-  </data>
   <data name="tssbRecentDirs.Size" type="System.Drawing.Size, System.Drawing">
     <value>36, 24</value>
   </data>
@@ -956,7 +917,7 @@
     <value>0, 32</value>
   </data>
   <data name="toolMenu.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>0, 2, 1, 2</value>
+    <value>5, 2, 1, 2</value>
   </data>
   <data name="toolMenu.Size" type="System.Drawing.Size, System.Drawing">
     <value>1218, 31</value>
@@ -2526,12 +2487,6 @@
   <data name="&gt;&gt;toolStripSeparator18.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;tsmiAnalyze.Name" xml:space="preserve">
-    <value>tsmiAnalyze</value>
-  </data>
-  <data name="&gt;&gt;tsmiAnalyze.Type" xml:space="preserve">
-    <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
-  </data>
   <data name="&gt;&gt;tsmiCompare.Name" xml:space="preserve">
     <value>tsmiCompare</value>
   </data>
@@ -2844,35 +2799,11 @@
   <data name="&gt;&gt;tsbOpen.Type" xml:space="preserve">
     <value>ToolsCore.Icons.IconToolStripButton, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;tsbImport.Name" xml:space="preserve">
-    <value>tsbImport</value>
-  </data>
-  <data name="&gt;&gt;tsbImport.Type" xml:space="preserve">
-    <value>ToolsCore.Icons.IconToolStripSplitButton, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;tsmimImportData.Name" xml:space="preserve">
-    <value>tsmimImportData</value>
-  </data>
-  <data name="&gt;&gt;tsmimImportData.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;tsmimImportGVD.Name" xml:space="preserve">
-    <value>tsmimImportGVD</value>
-  </data>
-  <data name="&gt;&gt;tsmimImportGVD.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;tsmimImportELIS.Name" xml:space="preserve">
-    <value>tsmimImportELIS</value>
-  </data>
-  <data name="&gt;&gt;tsmimImportELIS.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;tssbRecentDirs.Name" xml:space="preserve">
     <value>tssbRecentDirs</value>
   </data>
   <data name="&gt;&gt;tssbRecentDirs.Type" xml:space="preserve">
-    <value>ToolsCore.Icons.IconToolStripSplitButton, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
+    <value>ToolsCore.Icons.IconToolStripDropDownButton, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;tsbAddGVD.Name" xml:space="preserve">
     <value>tsbAddGVD</value>

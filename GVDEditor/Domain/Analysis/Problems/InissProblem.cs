@@ -5,6 +5,10 @@ namespace GVDEditor.Domain.Analysis.Problems;
 /// </summary>
 internal sealed class InissProblem(InissFinding finding, string grafikon, AnalysisScope scope) : IProblem
 {
+    public string Code => finding.Code;
+
+    public string Location => finding.Location;
+
     public string Text => finding.Text;
 
     public string Solution => finding.Solution;

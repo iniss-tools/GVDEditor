@@ -17,7 +17,11 @@ internal class GVDOutOfValidity : IProblem
 
     private GVDDirectory GVDDir { get; }
 
-    public string Text => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_DataExpired, GVDDir.PeriodFormatted, GVDDir.GVD.EndValidData);
+    public string Code => ProblemCodes.DataExpired;
+
+    public string Location => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_Grafikon, GVDDir.PeriodFormatted);
+
+    public string Text => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_DataExpired, GVDDir.GVD.EndValidData);
 
     public string Solution => Resources.Analyzer_DataExpired_Fix;
 

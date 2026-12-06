@@ -1978,9 +1978,6 @@ Pokračovat?</value>
   <data name="Cmd_Save" xml:space="preserve">
     <value>Uložit grafikon</value>
   </data>
-  <data name="Cmd_Analyze" xml:space="preserve">
-    <value>Analyzovat grafikon</value>
-  </data>
   <data name="Cmd_AddTrain" xml:space="preserve">
     <value>Přidat vlak</value>
   </data>
@@ -2113,56 +2110,47 @@ Záloha původních souborů: {1}
   <data name="Analyzer_ZpozdeniCacheOld_Fix" xml:space="preserve">
     <value>Smazat {0} (INISS si ho při startu vytvoří znovu)</value>
   </data>
-  <data name="Analyzer_TableCatalog" xml:space="preserve">
-    <value>Katalogová</value>
-  </data>
-  <data name="Analyzer_TablePhysical" xml:space="preserve">
-    <value>Fyzická</value>
-  </data>
-  <data name="Analyzer_TableLogical" xml:space="preserve">
-    <value>Logická</value>
-  </data>
   <data name="Analyzer_TableUnused" xml:space="preserve">
-    <value>{0} tabule {1} se nikde nepoužívá.</value>
+    <value>Tabule se nikde nepoužívá.</value>
   </data>
   <data name="Analyzer_TableUnused_Fix" xml:space="preserve">
     <value>Odstranit tabuli</value>
   </data>
   <data name="Analyzer_TabTabUnused" xml:space="preserve">
-    <value>TabTab {0} se nikde nepoužívá.</value>
+    <value>TabTab se nikde nepoužívá.</value>
   </data>
   <data name="Analyzer_TabTabUnused_Fix" xml:space="preserve">
     <value>Odstranit TabTab</value>
   </data>
   <data name="Analyzer_CatalogNoRows" xml:space="preserve">
-    <value>Katalogová tabule {0} nemá nastavené žádné řádky (segmenty).</value>
+    <value>Tabule nemá nastavené žádné řádky (segmenty).</value>
   </data>
   <data name="Analyzer_CatalogNoRows_Fix" xml:space="preserve">
     <value>Upravit segmenty katalogové tabule</value>
   </data>
   <data name="Analyzer_TextNoRealization" xml:space="preserve">
-    <value>Text na tabuli „{0}“ nemá žádnou realizaci.</value>
+    <value>Text nemá žádnou realizaci.</value>
   </data>
   <data name="Analyzer_TextNoRealization_Fix" xml:space="preserve">
     <value>Přidat realizace textu</value>
   </data>
   <data name="Analyzer_TextNoTrains" xml:space="preserve">
-    <value>Text na tabuli „{0}“ nemá přiřazené žádné vlaky.</value>
+    <value>Text nemá přiřazené žádné vlaky.</value>
   </data>
   <data name="Analyzer_TextNoTrains_Fix" xml:space="preserve">
     <value>Přidat vlaky k textu</value>
   </data>
   <data name="Analyzer_TabTabEmpty" xml:space="preserve">
-    <value>TabTab {0} je prázdný.</value>
+    <value>TabTab je prázdný.</value>
   </data>
   <data name="Analyzer_TabTabEmpty_Fix" xml:space="preserve">
     <value>Upravit TabTab</value>
   </data>
   <data name="Analyzer_TabTabProblems" xml:space="preserve">
-    <value>TabTab {0}: {1} – ř. {2}: {3}</value>
+    <value>{0} ({1})</value>
   </data>
   <data name="Analyzer_DataExpired" xml:space="preserve">
-    <value>Grafikonu {0} vypršela platnost dat ({1:dd.MM.yyyy}).</value>
+    <value>Platnost dat vypršela {0:dd.MM.yyyy}.</value>
   </data>
   <data name="Analyzer_DataExpired_Fix" xml:space="preserve">
     <value>Změnit platnost dat</value>
@@ -2254,38 +2242,11 @@ Záloha původních souborů: {1}
   <data name="Column_Other" xml:space="preserve">
     <value>Ostatní</value>
   </data>
-  <data name="Analyzer_Info" xml:space="preserve">
-    <value>Informace</value>
-  </data>
-  <data name="Analyzer_Warning" xml:space="preserve">
-    <value>Upozornění</value>
-  </data>
-  <data name="Analyzer_FixAuto" xml:space="preserve">
-    <value>Automaticky</value>
-  </data>
-  <data name="Analyzer_FixAuto_Tip" xml:space="preserve">
-    <value>Program opraví problém sám</value>
-  </data>
-  <data name="Analyzer_FixSemi" xml:space="preserve">
-    <value>Poloautomaticky</value>
-  </data>
-  <data name="Analyzer_FixSemi_Tip" xml:space="preserve">
-    <value>Uživatel vybere jednu možnost opravy</value>
-  </data>
-  <data name="Analyzer_FixManual" xml:space="preserve">
-    <value>Ručně</value>
-  </data>
-  <data name="Analyzer_FixManual_Tip" xml:space="preserve">
-    <value>Uživatel musí problém opravit sám, program jen navede k řešení</value>
-  </data>
   <data name="Analyzer_FixError" xml:space="preserve">
     <value>Během operace došlo k chybě: {0}</value>
   </data>
   <data name="Analyzer_NotFixed" xml:space="preserve">
-    <value>Uživatel chybu neopravil.</value>
-  </data>
-  <data name="Analyzer_Fixed" xml:space="preserve">
-    <value>Problém byl opraven.</value>
+    <value>Problém se nepodařilo opravit.</value>
   </data>
   <data name="LogZvuk_UnexpectedObject" xml:space="preserve">
     <value>Neočekávaný objekt {0} na pozici {1}.</value>
@@ -2691,38 +2652,32 @@ Směrování vlaku a/nebo stanice vlaku,
   <data name="DirListFlags_TipRaw" xml:space="preserve">
     <value>Zapsáno jako „{0}“. INISS z toho použije jen uvedené příznaky.</value>
   </data>
-  <data name="Analyzer_Error" xml:space="preserve">
-    <value>Chyba</value>
-  </data>
   <data name="Analyzer_ItemPhysical" xml:space="preserve">
-    <value>Fyzická tabule</value>
+    <value>fyzická tabule</value>
   </data>
   <data name="Analyzer_ItemLogical" xml:space="preserve">
-    <value>Logická tabule</value>
+    <value>logická tabule</value>
   </data>
   <data name="Analyzer_ItemCatalog" xml:space="preserve">
-    <value>Katalogová tabule</value>
+    <value>katalogová tabule</value>
   </data>
   <data name="Analyzer_ItemText" xml:space="preserve">
-    <value>Text na tabuli</value>
+    <value>text na tabuli</value>
   </data>
   <data name="Analyzer_ItemPlatform" xml:space="preserve">
-    <value>Nástupiště</value>
+    <value>nástupiště</value>
   </data>
   <data name="Analyzer_ItemTrack" xml:space="preserve">
-    <value>Kolej</value>
+    <value>kolej</value>
   </data>
   <data name="Analyzer_ItemOperator" xml:space="preserve">
-    <value>Dopravce</value>
+    <value>dopravce</value>
   </data>
   <data name="Analyzer_ItemFont" xml:space="preserve">
-    <value>Písmo</value>
+    <value>písmo</value>
   </data>
   <data name="Analyzer_NoKey" xml:space="preserve">
     <value>(bez klíče)</value>
-  </data>
-  <data name="Analyzer_SettingsItem" xml:space="preserve">
-    <value>{0} {1}: {2}</value>
   </data>
   <data name="Analyzer_SettingsItem_Fix" xml:space="preserve">
     <value>Opravit v Lokálních nastaveních</value>
@@ -2733,14 +2688,11 @@ Směrování vlaku a/nebo stanice vlaku,
   <data name="Analyzer_More" xml:space="preserve">
     <value>(a další: {0})</value>
   </data>
-  <data name="Analyzer_Train" xml:space="preserve">
-    <value>Vlak {0}: {1}</value>
-  </data>
   <data name="Analyzer_Train_Fix" xml:space="preserve">
     <value>Upravit vlak</value>
   </data>
   <data name="Analyzer_StationNoRecording" xml:space="preserve">
-    <value>Stanice {0} ({1}) se hlásí ve vlacích (počet: {2}, např. {3}), ale zvuková banka pro ni nemá nahrávku. INISS ji nemá čím ohlásit.</value>
+    <value>Hlásí se ve vlacích (počet: {0}, např. {1}), ale zvuková banka pro ni nemá nahrávku. INISS ji nemá čím ohlásit.</value>
   </data>
   <data name="Analyzer_StationNoRecording_Fix" xml:space="preserve">
     <value>Doplnit nahrávku do skupiny R1 v RawBankEditoru, nebo stanici z hlášení vlaku vynechat</value>
@@ -2752,28 +2704,25 @@ Směrování vlaku a/nebo stanice vlaku,
     <value>Založit stavový diagram v Lokálních nastaveních</value>
   </data>
   <data name="Analyzer_StateDgmRead" xml:space="preserve">
-    <value>Stavový diagram nelze načíst: {0}</value>
+    <value>Nelze načíst: {0}</value>
   </data>
   <data name="Analyzer_StateDgmProblems" xml:space="preserve">
-    <value>Stavový diagram: chyby {0}, upozornění {1} – {2}</value>
+    <value>{0} (chyby {1}, upozornění {2})</value>
   </data>
   <data name="Analyzer_StateDgmProblems_Fix" xml:space="preserve">
     <value>Upravit stavový diagram</value>
   </data>
   <data name="Analyzer_ElenFont" xml:space="preserve">
-    <value>{0}: číslo písma {1} se tabuli ELEN pošle jako řídicí znak 0x{2} (chybí bit 0x40). Tabule může zprávu odmítnout a INISS ji bude opakovat.</value>
+    <value>Číslo písma {0} se tabuli ELEN pošle jako řídicí znak 0x{1} (chybí bit 0x40). Tabule může zprávu odmítnout a INISS ji bude opakovat.</value>
   </data>
   <data name="Analyzer_ElenFont_Font" xml:space="preserve">
-    <value>Písmo „{0}“ (nabízí se u informačního textu)</value>
+    <value>písmo „{0}“ (informační text)</value>
   </data>
   <data name="Analyzer_ElenFont_Column" xml:space="preserve">
-    <value>Katalogová tabule {0}, sloupec {1}</value>
+    <value>katalogová tabule {0}, sloupec {1}</value>
   </data>
   <data name="Analyzer_ElenFont_Text" xml:space="preserve">
-    <value>Text na tabuli {0}, vlak {1}</value>
-  </data>
-  <data name="Analyzer_ElenFont_TabTab" xml:space="preserve">
-    <value>TabTab {0}, ř. {1}</value>
+    <value>text na tabuli {0}, vlak {1}</value>
   </data>
   <data name="Analyzer_ElenFont_Fix" xml:space="preserve">
     <value>Změnit číslo písma na číslo s bitem 0x40 (stejný vzhled jako {0} má {1})</value>
@@ -3465,7 +3414,7 @@ Zrušit – nic nedělat</value>
 Před zápisem se uloží záloha.</value>
   </data>
   <data name="InissCheck_Disabled" xml:space="preserve">
-    <value>Tabule {0} je v INISSu vypnutá, INISS s ní nekomunikuje.</value>
+    <value>Tabule je v INISSu vypnutá, INISS s ní nekomunikuje.</value>
   </data>
   <data name="InissCheck_Disabled_Fix" xml:space="preserve">
     <value>Pokud má tabule fungovat, zapněte ji v okně Nastavení INISSu (sekce Tables).</value>
@@ -3476,14 +3425,11 @@ Před zápisem se uloží záloha.</value>
   <data name="InissCheck_FileName_Fix" xml:space="preserve">
     <value>Obnovte výchozí hodnotu v okně Nastavení INISSu (sekce PathNames).</value>
   </data>
-  <data name="InissCheck_Line" xml:space="preserve">
-    <value>Linka {0}: {1}</value>
-  </data>
   <data name="InissCheck_Line_Fix" xml:space="preserve">
     <value>Upravte linku v okně Nastavení INISSu.</value>
   </data>
   <data name="InissCheck_Missing" xml:space="preserve">
-    <value>Nastavení INISSu konfigurace spouštění {0} v registru ani v souboru .INI nejsou. INISS poběží s výchozím nastavením a kontrola linek tabulí a souborů se přeskočila.</value>
+    <value>Nastavení INISSu v registru ani v souboru .INI nejsou. INISS poběží s výchozím nastavením a kontrola linek tabulí a souborů se přeskočila.</value>
   </data>
   <data name="InissCheck_Missing_Fix" xml:space="preserve">
     <value>Zkontrolujte vybranou konfiguraci spouštění (větev registru, program), případně nastavte INISS v okně Nastavení INISSu.</value>
@@ -3501,7 +3447,7 @@ Před zápisem se uloží záloha.</value>
     <value>Zapněte OutToTableDriver v okně Nastavení INISSu (sekce Environment).</value>
   </data>
   <data name="InissCheck_Unserved" xml:space="preserve">
-    <value>Tabule {0}: INISS jí nic nepošle ({1}).</value>
+    <value>INISS tabuli nic nepošle ({0}).</value>
   </data>
   <data name="InissCheck_Unserved_Fix" xml:space="preserve">
     <value>Přidejte linku s protokolem výrobce tabule v okně Nastavení INISSu, nebo změňte číslo linky tabule ve fyzických tabulích.</value>
@@ -4105,18 +4051,6 @@ Před zápisem se uloží záloha.</value>
   <data name="Cmd_ResetLayout" xml:space="preserve">
     <value>Obnovit rozložení okna</value>
   </data>
-  <data name="Analysis_Errors" xml:space="preserve">
-    <value>Chyby: {0}</value>
-  </data>
-  <data name="Analysis_Warnings" xml:space="preserve">
-    <value>Upozornění: {0}</value>
-  </data>
-  <data name="Analysis_Infos" xml:space="preserve">
-    <value>Informace: {0}</value>
-  </data>
-  <data name="Analysis_Stale" xml:space="preserve">
-    <value>Grafikon se od analýzy změnil, analyzujte ho znovu.</value>
-  </data>
   <data name="FAppSettings_Mcp_Hint" xml:space="preserve">
     <value>Agent nebo jiný nástroj s podporou MCP, například Claude Code nebo chat ve VS Code, se připojí k otevřenému grafikonu a čte ho. Server běží jen na tomto počítači a vyžaduje přístupový klíč.</value>
   </data>
@@ -4442,5 +4376,44 @@ Před zápisem se uloží záloha.</value>
   </data>
   <data name="Compare_NotGrafikon" xml:space="preserve">
     <value>Ve složce {0} není grafikon INISS.</value>
+  </data>
+  <data name="Analysis_Failed" xml:space="preserve">
+    <value>Analýza selhala: {0}</value>
+  </data>
+  <data name="Analyzer_Loc_Item" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Analyzer_Loc_ItemText" xml:space="preserve">
+    <value>{0} „{1}“</value>
+  </data>
+  <data name="Analyzer_Loc_TabTab" xml:space="preserve">
+    <value>TabTab {0}</value>
+  </data>
+  <data name="Analyzer_Loc_TabTabLine" xml:space="preserve">
+    <value>TabTab {0}, řádek {1}</value>
+  </data>
+  <data name="Analyzer_Loc_Grafikon" xml:space="preserve">
+    <value>grafikon {0}</value>
+  </data>
+  <data name="Analyzer_Loc_Train" xml:space="preserve">
+    <value>vlak {0}</value>
+  </data>
+  <data name="Analyzer_Loc_Station" xml:space="preserve">
+    <value>stanice {0} ({1})</value>
+  </data>
+  <data name="Analyzer_Loc_StateDgm" xml:space="preserve">
+    <value>stavový diagram</value>
+  </data>
+  <data name="Analyzer_Loc_StateDgmPath" xml:space="preserve">
+    <value>stavový diagram, {0}</value>
+  </data>
+  <data name="InissCheck_LocSection" xml:space="preserve">
+    <value>Nastavení INISSu, {0}</value>
+  </data>
+  <data name="InissCheck_LocLine" xml:space="preserve">
+    <value>linka {0}</value>
+  </data>
+  <data name="InissCheck_LocConfig" xml:space="preserve">
+    <value>konfigurace spouštění {0}</value>
   </data>
 </root>

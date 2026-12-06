@@ -49,7 +49,8 @@ public class InissChecksTests
         var findings = InissChecks.Evaluate("A", view);
 
         CollectionAssert.AreEqual(new[] { "unserved:0" }, Keys(findings));
-        StringAssert.Contains(findings[0].Text, "T1");
+        Assert.AreEqual(ProblemCodes.UnservedTable, findings[0].Code);
+        StringAssert.Contains(findings[0].Location, "T1", "tabula je v stlpci Umiestnenie");
     }
 
     [TestMethod]

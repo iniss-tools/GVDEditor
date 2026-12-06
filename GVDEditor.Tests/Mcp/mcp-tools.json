@@ -5,7 +5,7 @@
     {
       "name": "analyze_grafikon",
       "title": "Analyze timetable",
-      "description": "Checks the open timetable like the Analysis window of GVDEditor: validity, trains, boards, TabTab, state diagram, recordings and INISS settings of the selected run configuration. Returns the problems with severity and a suggested fix; fixing is done in GVDEditor. A TabTab problem shows only its first finding - get_tabtab lists all of them with line numbers.",
+      "description": "Checks the open timetable like the Problems panel of GVDEditor: validity, trains, boards, TabTab, state diagram, recordings and INISS settings of the selected run configuration. Returns the problems with severity, code, location and a suggested fix; fixing is done in GVDEditor. A TabTab problem shows only its first finding - get_tabtab lists all of them with line numbers.",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -30,6 +30,10 @@
                   "description": "hint, warning or error.",
                   "type": "string"
                 },
+                "code": {
+                  "description": "Kind of the problem, the same as in the Code column of the Problems panel and in the documentation.",
+                  "type": "string"
+                },
                 "text": {
                   "description": "What is wrong.",
                   "type": "string"
@@ -38,15 +42,21 @@
                   "description": "How to fix it.",
                   "type": "string"
                 },
+                "location": {
+                  "description": "Where: table, TabTab, train, station, local settings item or INISS settings.",
+                  "type": "string"
+                },
                 "fix": {
-                  "description": "auto, semiAuto or manual - how the Analysis window in GVDEditor can fix it.",
+                  "description": "auto or semiAuto = Fix in the Problems panel of GVDEditor fixes it; manual = Go to location opens the window where the user fixes it.",
                   "type": "string"
                 }
               },
               "required": [
                 "severity",
+                "code",
                 "text",
                 "solution",
+                "location",
                 "fix"
               ]
             }

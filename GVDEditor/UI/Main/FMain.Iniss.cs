@@ -329,7 +329,7 @@ internal partial class FMain
 
         var answer = _dialogs.ShowQuestion(string.Format(CultureInfo.CurrentCulture, Resources.Run_AnalysisErrors, errors), MessageBoxButtons.YesNoCancel);
         if (answer == DialogResult.No)
-            ShowAnalyzeGVD();
+            _dock.ShowPanel(_analysisPanel);
         return answer == DialogResult.Yes;
     }
 

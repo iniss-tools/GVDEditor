@@ -352,7 +352,7 @@ internal partial class FMain
     /// </summary>
     private void CloseGrafikon()
     {
-        _analysisView.Clear();
+        _analysisView.Reset();
         _compareView.Clear();
         ClearHistory();
         _prechod = true;
@@ -494,6 +494,8 @@ internal partial class FMain
 
         DataSaved = true;
         _history?.MarkSaved();
+        // niektore kontroly citaju subory grafikonu na disku
+        _analysisView.Changed();
         // porovnanie s ulozenym stavom uz ukazuje zmeny, ktore su ulozene
         if (_compareSource?.IsSaved == true)
             _compareView.MarkStale();

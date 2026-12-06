@@ -5583,51 +5583,11 @@ namespace GVDEditor.Properties {
                 return ResourceManager.GetString("Cmd_ResetLayout", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Chyby: {0}
-        /// </summary>
-        internal static string Analysis_Errors {
-            get {
-                return ResourceManager.GetString("Analysis_Errors", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Upozornenia: {0}
-        /// </summary>
-        internal static string Analysis_Warnings {
-            get {
-                return ResourceManager.GetString("Analysis_Warnings", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Informácie: {0}
-        /// </summary>
-        internal static string Analysis_Infos {
-            get {
-                return ResourceManager.GetString("Analysis_Infos", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Grafikon sa od analýzy zmenil, analyzujte ho znova.
-        /// </summary>
-        internal static string Analysis_Stale {
-            get {
-                return ResourceManager.GetString("Analysis_Stale", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Analyzovať grafikon.
-        /// </summary>
-        internal static string Cmd_Analyze {
-            get {
-                return ResourceManager.GetString("Cmd_Analyze", resourceCulture);
-            }
-        }
+
+
+
+
+
         
         /// <summary>
         ///   Looks up a localized string similar to Pridať vlak.
@@ -6006,36 +5966,12 @@ namespace GVDEditor.Properties {
                 return ResourceManager.GetString("Analyzer_ZpozdeniCacheOld_Fix", resourceCulture);
             }
         }
+
+
+
         
         /// <summary>
-        ///   Looks up a localized string similar to Katalógová.
-        /// </summary>
-        internal static string Analyzer_TableCatalog {
-            get {
-                return ResourceManager.GetString("Analyzer_TableCatalog", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Fyzická.
-        /// </summary>
-        internal static string Analyzer_TablePhysical {
-            get {
-                return ResourceManager.GetString("Analyzer_TablePhysical", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Logická.
-        /// </summary>
-        internal static string Analyzer_TableLogical {
-            get {
-                return ResourceManager.GetString("Analyzer_TableLogical", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} tabuľa {1} sa nikde nepoužíva..
+        ///   Looks up a localized string similar to Tabuľa sa nikde nepoužíva..
         /// </summary>
         internal static string Analyzer_TableUnused {
             get {
@@ -6053,7 +5989,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to TabTab {0} sa nikde nepoužíva..
+        ///   Looks up a localized string similar to TabTab sa nikde nepoužíva..
         /// </summary>
         internal static string Analyzer_TabTabUnused {
             get {
@@ -6071,7 +6007,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Katalógová tabuľa {0} nemá nastavené žiadne riadky (segmenty)..
+        ///   Looks up a localized string similar to Tabuľa nemá nastavené žiadne riadky (segmenty)..
         /// </summary>
         internal static string Analyzer_CatalogNoRows {
             get {
@@ -6089,7 +6025,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Text na tabuli „{0}“ nemá žiadnu realizáciu..
+        ///   Looks up a localized string similar to Text nemá žiadnu realizáciu..
         /// </summary>
         internal static string Analyzer_TextNoRealization {
             get {
@@ -6107,7 +6043,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Text na tabuli „{0}“ nemá priradené žiadne vlaky..
+        ///   Looks up a localized string similar to Text nemá priradené žiadne vlaky..
         /// </summary>
         internal static string Analyzer_TextNoTrains {
             get {
@@ -6125,7 +6061,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to TabTab {0} je prázdny..
+        ///   Looks up a localized string similar to TabTab je prázdny..
         /// </summary>
         internal static string Analyzer_TabTabEmpty {
             get {
@@ -6143,7 +6079,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to TabTab {0}: {1} – r. {2}: {3}.
+        ///   Looks up a localized string similar to {0} ({1}).
         /// </summary>
         internal static string Analyzer_TabTabProblems {
             get {
@@ -6152,7 +6088,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Grafikonu {0} uplynula platnosť dát ({1:dd.MM.yyyy})..
+        ///   Looks up a localized string similar to Platnosť dát uplynula {0:dd.MM.yyyy}..
         /// </summary>
         internal static string Analyzer_DataExpired {
             get {
@@ -6429,78 +6365,14 @@ namespace GVDEditor.Properties {
                 return ResourceManager.GetString("Column_Other", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Informácia.
-        /// </summary>
-        internal static string Analyzer_Info {
-            get {
-                return ResourceManager.GetString("Analyzer_Info", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Upozornenie.
-        /// </summary>
-        internal static string Analyzer_Warning {
-            get {
-                return ResourceManager.GetString("Analyzer_Warning", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Automaticky.
-        /// </summary>
-        internal static string Analyzer_FixAuto {
-            get {
-                return ResourceManager.GetString("Analyzer_FixAuto", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Program opraví problém sám.
-        /// </summary>
-        internal static string Analyzer_FixAuto_Tip {
-            get {
-                return ResourceManager.GetString("Analyzer_FixAuto_Tip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Polo-automaticky.
-        /// </summary>
-        internal static string Analyzer_FixSemi {
-            get {
-                return ResourceManager.GetString("Analyzer_FixSemi", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Používateľ vyberie jednu možnosť opravy.
-        /// </summary>
-        internal static string Analyzer_FixSemi_Tip {
-            get {
-                return ResourceManager.GetString("Analyzer_FixSemi_Tip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Manuálne.
-        /// </summary>
-        internal static string Analyzer_FixManual {
-            get {
-                return ResourceManager.GetString("Analyzer_FixManual", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Používateľ musí problém opraviť sám, program len navedie k riešeniu.
-        /// </summary>
-        internal static string Analyzer_FixManual_Tip {
-            get {
-                return ResourceManager.GetString("Analyzer_FixManual_Tip", resourceCulture);
-            }
-        }
+
+
+
+
+
+
+
+
         
         /// <summary>
         ///   Looks up a localized string similar to Počas operácie sa vyskytla chyba: {0}.
@@ -6512,22 +6384,14 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Používateľ chybu neopravil..
+        ///   Looks up a localized string similar to Problém sa nepodarilo opraviť..
         /// </summary>
         internal static string Analyzer_NotFixed {
             get {
                 return ResourceManager.GetString("Analyzer_NotFixed", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Problém bol opravený..
-        /// </summary>
-        internal static string Analyzer_Fixed {
-            get {
-                return ResourceManager.GetString("Analyzer_Fixed", resourceCulture);
-            }
-        }
+
         
         /// <summary>
         ///   Looks up a localized string similar to Neočakávaný objekt {0} na pozícii {1}..
@@ -7698,18 +7562,10 @@ namespace GVDEditor.Properties {
                 return ResourceManager.GetString("DirListFlags_TipRaw", resourceCulture);
             }
         }
+
         
         /// <summary>
-        ///   Looks up a localized string similar to Chyba.
-        /// </summary>
-        internal static string Analyzer_Error {
-            get {
-                return ResourceManager.GetString("Analyzer_Error", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Fyzická tabuľa.
+        ///   Looks up a localized string similar to fyzická tabuľa.
         /// </summary>
         internal static string Analyzer_ItemPhysical {
             get {
@@ -7718,7 +7574,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Logická tabuľa.
+        ///   Looks up a localized string similar to logická tabuľa.
         /// </summary>
         internal static string Analyzer_ItemLogical {
             get {
@@ -7727,7 +7583,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Katalógová tabuľa.
+        ///   Looks up a localized string similar to katalógová tabuľa.
         /// </summary>
         internal static string Analyzer_ItemCatalog {
             get {
@@ -7736,7 +7592,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Text na tabuli.
+        ///   Looks up a localized string similar to text na tabuli.
         /// </summary>
         internal static string Analyzer_ItemText {
             get {
@@ -7745,7 +7601,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nástupište.
+        ///   Looks up a localized string similar to nástupište.
         /// </summary>
         internal static string Analyzer_ItemPlatform {
             get {
@@ -7754,7 +7610,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Koľaj.
+        ///   Looks up a localized string similar to koľaj.
         /// </summary>
         internal static string Analyzer_ItemTrack {
             get {
@@ -7763,7 +7619,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Dopravca.
+        ///   Looks up a localized string similar to dopravca.
         /// </summary>
         internal static string Analyzer_ItemOperator {
             get {
@@ -7772,7 +7628,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Písmo.
+        ///   Looks up a localized string similar to písmo.
         /// </summary>
         internal static string Analyzer_ItemFont {
             get {
@@ -7788,15 +7644,7 @@ namespace GVDEditor.Properties {
                 return ResourceManager.GetString("Analyzer_NoKey", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} {1}: {2}.
-        /// </summary>
-        internal static string Analyzer_SettingsItem {
-            get {
-                return ResourceManager.GetString("Analyzer_SettingsItem", resourceCulture);
-            }
-        }
+
         
         /// <summary>
         ///   Looks up a localized string similar to Opraviť v Lokálnych nastaveniach.
@@ -7824,15 +7672,7 @@ namespace GVDEditor.Properties {
                 return ResourceManager.GetString("Analyzer_More", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Vlak {0}: {1}.
-        /// </summary>
-        internal static string Analyzer_Train {
-            get {
-                return ResourceManager.GetString("Analyzer_Train", resourceCulture);
-            }
-        }
+
         
         /// <summary>
         ///   Looks up a localized string similar to Upraviť vlak.
@@ -7844,7 +7684,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Stanica {0} ({1}) sa hlási vo vlakoch (počet: {2}, napr. {3}), ale zvuková banka pre ňu nemá ....
+        ///   Looks up a localized string similar to Hlási sa vo vlakoch (počet: {0}, napr. {1}), ale zvuková banka pre ňu nemá nahrávku. INISS ju nemá čím ohlásiť..
         /// </summary>
         internal static string Analyzer_StationNoRecording {
             get {
@@ -7880,7 +7720,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Stavový diagram sa nedá načítať: {0}.
+        ///   Looks up a localized string similar to Nedá sa načítať: {0}.
         /// </summary>
         internal static string Analyzer_StateDgmRead {
             get {
@@ -7889,7 +7729,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Stavový diagram: chyby {0}, upozornenia {1} – {2}.
+        ///   Looks up a localized string similar to {0} (chyby {1}, upozornenia {2}).
         /// </summary>
         internal static string Analyzer_StateDgmProblems {
             get {
@@ -7907,7 +7747,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0}: číslo písma {1} sa tabuli ELEN pošle ako riadiaci znak 0x{2} (chýba bit 0x40). Tabuľa môže ....
+        ///   Looks up a localized string similar to Číslo písma {0} sa tabuli ELEN pošle ako riadiaci znak 0x{1} (chýba bit 0x40). Tabuľa môže správu odmietnuť a INISS ju bude opakovať..
         /// </summary>
         internal static string Analyzer_ElenFont {
             get {
@@ -7916,7 +7756,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Písmo „{0}“ (ponúka sa pri informačnom texte).
+        ///   Looks up a localized string similar to písmo „{0}“ (informačný text).
         /// </summary>
         internal static string Analyzer_ElenFont_Font {
             get {
@@ -7925,7 +7765,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Katalógová tabuľa {0}, stĺpec {1}.
+        ///   Looks up a localized string similar to katalógová tabuľa {0}, stĺpec {1}.
         /// </summary>
         internal static string Analyzer_ElenFont_Column {
             get {
@@ -7934,22 +7774,14 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Text na tabuli {0}, vlak {1}.
+        ///   Looks up a localized string similar to text na tabuli {0}, vlak {1}.
         /// </summary>
         internal static string Analyzer_ElenFont_Text {
             get {
                 return ResourceManager.GetString("Analyzer_ElenFont_Text", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to TabTab {0}, r. {1}.
-        /// </summary>
-        internal static string Analyzer_ElenFont_TabTab {
-            get {
-                return ResourceManager.GetString("Analyzer_ElenFont_TabTab", resourceCulture);
-            }
-        }
+
         
         /// <summary>
         ///   Looks up a localized string similar to Zmeniť číslo písma na číslo s bitom 0x40 (rovnaký vzhľad ako {0} má {1}).
@@ -9914,7 +9746,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Tabuľa {0} je v INISSe vypnutá, INISS s ňou nekomunikuje..
+        ///   Looks up a localized string similar to Tabuľa je v INISSe vypnutá, INISS s ňou nekomunikuje..
         /// </summary>
         internal static string InissCheck_Disabled {
             get {
@@ -9948,15 +9780,7 @@ namespace GVDEditor.Properties {
                 return ResourceManager.GetString("InissCheck_FileName_Fix", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Linka {0}: {1}.
-        /// </summary>
-        internal static string InissCheck_Line {
-            get {
-                return ResourceManager.GetString("InissCheck_Line", resourceCulture);
-            }
-        }
+
         
         /// <summary>
         ///   Looks up a localized string similar to Upravte linku v okne Nastavenia INISSu..
@@ -9968,7 +9792,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nastavenia INISSu konfigurácie spúšťania {0} v registri ani v súbore .INI nie sú. INISS pobeží s ....
+        ///   Looks up a localized string similar to Nastavenia INISSu v registri ani v súbore .INI nie sú. INISS pobeží s predvolenými nastaveniami a kontrola liniek tabúľ a súborov sa preskočila..
         /// </summary>
         internal static string InissCheck_Missing {
             get {
@@ -10022,7 +9846,7 @@ namespace GVDEditor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Tabuľa {0}: INISS jej nič nepošle ({1})..
+        ///   Looks up a localized string similar to INISS tabuli nič nepošle ({0})..
         /// </summary>
         internal static string InissCheck_Unserved {
             get {
@@ -12772,6 +12596,126 @@ namespace GVDEditor.Properties {
         internal static string Compare_NotGrafikon {
             get {
                 return ResourceManager.GetString("Compare_NotGrafikon", resourceCulture);
+            }
+        }
+
+
+
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Analýza zlyhala: {0}.
+        /// </summary>
+        internal static string Analysis_Failed {
+            get {
+                return ResourceManager.GetString("Analysis_Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} {1}.
+        /// </summary>
+        internal static string Analyzer_Loc_Item {
+            get {
+                return ResourceManager.GetString("Analyzer_Loc_Item", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} „{1}“.
+        /// </summary>
+        internal static string Analyzer_Loc_ItemText {
+            get {
+                return ResourceManager.GetString("Analyzer_Loc_ItemText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TabTab {0}.
+        /// </summary>
+        internal static string Analyzer_Loc_TabTab {
+            get {
+                return ResourceManager.GetString("Analyzer_Loc_TabTab", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TabTab {0}, riadok {1}.
+        /// </summary>
+        internal static string Analyzer_Loc_TabTabLine {
+            get {
+                return ResourceManager.GetString("Analyzer_Loc_TabTabLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to grafikon {0}.
+        /// </summary>
+        internal static string Analyzer_Loc_Grafikon {
+            get {
+                return ResourceManager.GetString("Analyzer_Loc_Grafikon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to vlak {0}.
+        /// </summary>
+        internal static string Analyzer_Loc_Train {
+            get {
+                return ResourceManager.GetString("Analyzer_Loc_Train", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to stanica {0} ({1}).
+        /// </summary>
+        internal static string Analyzer_Loc_Station {
+            get {
+                return ResourceManager.GetString("Analyzer_Loc_Station", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to stavový diagram.
+        /// </summary>
+        internal static string Analyzer_Loc_StateDgm {
+            get {
+                return ResourceManager.GetString("Analyzer_Loc_StateDgm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to stavový diagram, {0}.
+        /// </summary>
+        internal static string Analyzer_Loc_StateDgmPath {
+            get {
+                return ResourceManager.GetString("Analyzer_Loc_StateDgmPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nastavenia INISSu, {0}.
+        /// </summary>
+        internal static string InissCheck_LocSection {
+            get {
+                return ResourceManager.GetString("InissCheck_LocSection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to linka {0}.
+        /// </summary>
+        internal static string InissCheck_LocLine {
+            get {
+                return ResourceManager.GetString("InissCheck_LocLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to konfigurácia spúšťania {0}.
+        /// </summary>
+        internal static string InissCheck_LocConfig {
+            get {
+                return ResourceManager.GetString("InissCheck_LocConfig", resourceCulture);
             }
         }
     }

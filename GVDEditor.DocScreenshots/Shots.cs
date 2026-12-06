@@ -252,12 +252,15 @@ internal sealed class Shots(Program.Options options, string theme, List<string> 
             var endValidData = gvdDir.GVD.EndValidData;
             Program.Context.Document.TabTabs.Add(emptyTab);
             gvdDir.GVD.EndValidData = new DateOnly(2026, 6, 30);
-            // panel Problemy v hlavnom okne (prikaz Analyzovat grafikon), vybrany prvy problem
+            // panel Problemy v hlavnom okne (analyza po zmene grafikonu), vybrany prvy problem
             Shot("analyza-grafikonu/analyza-grafikonu", main, form =>
             {
-                form.GetType().GetMethod("ShowAnalyzeGVD", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(form, null);
+                ((ExDockManager)Field(form, "_dock")).ShowPanel((ExDockPanel)Field(form, "_analysisPanel"));
                 var view = (AnalysisView)Field(form, "_analysisView");
-                Pump.Until(() => view.Analysis.IsCompleted);
+                // grafikon zmeneny bez kroku historie - analyza hned (beziaca od otvorenia ho este nevidela)
+                view.Changed();
+                var analysis = view.AnalyzeAsync();
+                Pump.Until(() => analysis.IsCompleted);
                 Pump.Events();
                 view.Grid.ClearSelection();
                 if (view.Grid.Rows.Count > 0)

@@ -7,16 +7,16 @@ using ModelContextProtocol.Server;
 
 namespace GVDEditor.Mcp;
 
-/// <summary>Analyza otvoreneho grafikonu ako v okne Analyza.</summary>
+/// <summary>Analyza otvoreneho grafikonu ako v paneli Problemy.</summary>
 [McpServerToolType]
 internal static class AnalysisTools
 {
     [McpServerTool(Name = "analyze_grafikon", Title = "Analyze timetable", ReadOnly = true, Idempotent = true, OpenWorld = false, UseStructuredContent = true)]
-    [Description("Checks the open timetable like the Analysis window of GVDEditor: validity, trains, boards, TabTab, state diagram, recordings and "
-                 + "INISS settings of the selected run configuration. Returns the problems with severity and a suggested fix; fixing is done in GVDEditor. "
+    [Description("Checks the open timetable like the Problems panel of GVDEditor: validity, trains, boards, TabTab, state diagram, recordings and "
+                 + "INISS settings of the selected run configuration. Returns the problems with severity, code, location and a suggested fix; fixing is done in GVDEditor. "
                  + "A TabTab problem shows only its first finding - get_tabtab lists all of them with line numbers.")]
     public static Task<AnalysisResult> AnalyzeGrafikon(EditorAccess editor) =>
-        // na vlakne okna - pouzivatel medzitym grafikon nemeni (okno Analyza je modalne)
+        // na vlakne okna - grafikon sa pocas analyzy nemeni
         editor.ReadAsync(context =>
         {
             McpGuards.Open(context);
@@ -26,7 +26,7 @@ internal static class AnalysisTools
                 InissLoader = () => InissEnvironment.AnalysisView(config, context.Workspace)
             };
             var problems = Analyzer.FindProblems(context.Directory!, scope)
-                .Select(p => new ProblemInfo(Severity(p.ProblemType), p.Text, p.Solution, Fix(p.FixType)))
+                .Select(p => new ProblemInfo(Severity(p.ProblemType), p.Code, p.Text, p.Solution, p.Location, Fix(p.FixType)))
                 .OrderBy(p => p.Severity switch { "error" => 0, "warning" => 1, _ => 2 })
                 .ToList();
             return new AnalysisResult(problems.Count(p => p.Severity == "error"), problems.Count(p => p.Severity == "warning"), problems);

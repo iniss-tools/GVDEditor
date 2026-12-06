@@ -47,12 +47,15 @@ internal static class InissChecks
     public static List<InissFinding> Evaluate(string grafikon, InissRegistryView view)
     {
         var findings = new List<InissFinding>();
-        void Add(string key, ProblemType type, string text, string solution, string? section) =>
-            findings.Add(new InissFinding(key, type, text, solution, section));
+        void Add(string key, string code, ProblemType type, string location, string text, string solution, string? section) =>
+            findings.Add(new InissFinding(key, code, type, location, text, solution, section));
+        string Section(string name) => string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_LocSection, name);
+        string Table(string key) => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_Item, Resources.Analyzer_ItemPhysical, key);
 
         if (!view.Exists)
         {
-            Add("missing", ProblemType.Hint, string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_Missing, view.ConfigName),
+            Add("missing", ProblemCodes.InissSettingsMissing, ProblemType.Hint,
+                string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_LocConfig, view.ConfigName), Resources.InissCheck_Missing,
                 Resources.InissCheck_Missing_Fix, null);
             return findings;
         }
@@ -64,7 +67,8 @@ internal static class InissChecks
         {
             if (config.Find("PathNames", key) is not { Value: string value } setting || !RegTools.IsExplicit(setting.Source)) continue;
             if (string.Equals(value.Trim(), file, StringComparison.OrdinalIgnoreCase)) continue;
-            Add("file:" + key, ProblemType.Warning, string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_FileName, key, value),
+            Add("file:" + key, ProblemCodes.InissFileName, ProblemType.Warning, Section("PathNames"),
+                string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_FileName, key, value),
                 Resources.InissCheck_FileName_Fix, "PathNames");
         }
 
@@ -74,31 +78,35 @@ internal static class InissChecks
         {
             if (config.Find("Environment", "OutToTableDriver")?.Value is 0)
             {
-                Add("output", ProblemType.Warning, Resources.InissCheck_OutputOff, Resources.InissCheck_OutputOff_Fix, "Environment");
+                Add("output", ProblemCodes.TableOutputOff, ProblemType.Warning, Section("Environment"), Resources.InissCheck_OutputOff,
+                    Resources.InissCheck_OutputOff_Fix, "Environment");
             }
             else
             {
                 var lines = DriverLines.Build(config, view.Tables);
                 foreach (var unserved in lines.Unserved.Where(u => mine.Contains(u.Table)))
-                    Add("unserved:" + unserved.Table.Index, ProblemType.Warning,
-                        string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_Unserved, unserved.Table.Table.Key, unserved.Reason),
+                    Add("unserved:" + unserved.Table.Index, ProblemCodes.UnservedTable, ProblemType.Warning, Table(unserved.Table.Table.Key),
+                        string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_Unserved, unserved.Reason),
                         Resources.InissCheck_Unserved_Fix, "Tables");
                 foreach (var line in lines.Lines)
                 foreach (var problem in line.Problems.Where(p => p.Severity != RegSeverity.Info))
-                    Add("line:" + line.Section + ":" + problem.Text, problem.Severity == RegSeverity.Error ? ProblemType.Error : ProblemType.Warning,
-                        string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_Line, line.Section, problem.Text), Resources.InissCheck_Line_Fix, line.Section);
+                    Add("line:" + line.Section + ":" + problem.Text, ProblemCodes.InvalidLine,
+                        problem.Severity == RegSeverity.Error ? ProblemType.Error : ProblemType.Warning,
+                        string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_LocLine, line.Section), problem.Text, Resources.InissCheck_Line_Fix,
+                        line.Section);
 
                 // skuska so StationSimulatorom, na ktoru sa lahko zabudne - skutocne tabule potom nedostanu nic
                 var redirected = SimulatorRedirect.Find(config.Source.Ini).Select(r => r.Section).ToHashSet(StringComparer.OrdinalIgnoreCase);
                 var toSimulator = lines.Lines.Where(l => redirected.Contains(l.Section) && l.Tables.Any(t => mine.Contains(t.Table))).Select(l => l.Section).ToList();
                 if (toSimulator.Count > 0)
-                    Add("redirected", ProblemType.Warning, string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_Redirected, string.Join(", ", toSimulator)),
+                    Add("redirected", ProblemCodes.TablesRedirected, ProblemType.Warning, Section(toSimulator[0]),
+                        string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_Redirected, string.Join(", ", toSimulator)),
                         Resources.InissCheck_Redirected_Fix, toSimulator[0]);
             }
 
             foreach (var table in mine)
                 if (config.Find("Tables", "Enabled" + table.Index.ToString(CultureInfo.InvariantCulture))?.Value is 0)
-                    Add("disabled:" + table.Index, ProblemType.Hint, string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_Disabled, table.Table.Key),
+                    Add("disabled:" + table.Index, ProblemCodes.DisabledTable, ProblemType.Hint, Table(table.Table.Key), Resources.InissCheck_Disabled,
                         Resources.InissCheck_Disabled_Fix, "Tables");
         }
 
@@ -107,7 +115,8 @@ internal static class InissChecks
             .Where(s => s.Setting.Kind == RegNameKind.Indexed && s.Table is null && RegTools.IsExplicit(s.Source))
             .Select(s => IndexOf(s.Name)).OfType<int>().Distinct().Order().ToList() ?? [];
         if (orphans.Count > 0)
-            Add("orphans", ProblemType.Hint, string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_Orphans, Ranges(orphans), view.Tables.Count),
+            Add("orphans", ProblemCodes.OrphanTableSettings, ProblemType.Hint, Section("Tables"),
+                string.Format(CultureInfo.CurrentCulture, Resources.InissCheck_Orphans, Ranges(orphans), view.Tables.Count),
                 Resources.InissCheck_Orphans_Fix, "Tables");
 
         return findings;

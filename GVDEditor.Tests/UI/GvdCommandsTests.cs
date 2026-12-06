@@ -39,13 +39,14 @@ public class GvdCommandsTests
 
     /// <summary>
     /// Nazvy prvkov skratiek v config.xml z predchadzajucich verzii - skratky nastavene pouzivatelom sa nesmu stratit.
+    /// Zruseny prikaz Analyze (analyza bezi sama po zmene grafikonu) tu nie je - jeho skratku nastavenia ignoruju.
     /// </summary>
     [TestMethod]
     public void All_ObsahujeVsetkyPrvkyZoStarsichVerzii()
     {
         string[] legacy =
         [
-            "NewGVD", "OpenGVD", "ImportGVD", "ImportData", "Save", "Analyze", "AddTrain", "EditTrain", "DeleteTrains",
+            "NewGVD", "OpenGVD", "ImportGVD", "ImportData", "Save", "AddTrain", "EditTrain", "DeleteTrains",
             "DuplicateTrain", "LSettings", "GSettings", "AppSettings", "GSGrafikony", "GSLangs", "GSMeskania", "GSTrainTypes",
             "GSAudio", "LSGrafikon", "LSJazyky", "LSStanice", "LSDopravcovia", "LSPlatforms", "LSKolaje", "LSTPhysicals",
             "LSTLogicals", "LSTCatalogs", "LSTabTab", "LSTTexts", "LSTFonts", "LSTabTabEditor", "RunINISS", "ShutdownINISS",

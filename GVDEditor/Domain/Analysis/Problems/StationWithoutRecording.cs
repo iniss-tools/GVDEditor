@@ -10,8 +10,11 @@ namespace GVDEditor.Domain.Analysis.Problems;
 /// </summary>
 internal sealed class StationWithoutRecording(Station station, List<Train> trains, AnalysisScope scope) : IProblem
 {
-    public string Text => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_StationNoRecording, station.Name, station.ID,
-        trains.Count, TrainRules.Label(trains[0]));
+    public string Code => ProblemCodes.StationWithoutRecording;
+
+    public string Location => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_Station, station.Name, station.ID);
+
+    public string Text => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_StationNoRecording, trains.Count, TrainRules.Label(trains[0]));
 
     public string Solution => Resources.Analyzer_StationNoRecording_Fix;
 

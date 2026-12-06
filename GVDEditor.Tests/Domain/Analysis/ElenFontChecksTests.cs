@@ -236,7 +236,8 @@ public class ElenFontChecksTests
 
         Assert.AreEqual(ProblemType.Warning, problem.ProblemType);
         Assert.AreEqual(FixType.Manual, problem.FixType);
-        StringAssert.Contains(problem.Text, "Štandartné");
+        Assert.AreEqual(ProblemCodes.ElenControlFont, problem.Code);
+        StringAssert.Contains(problem.Location, "Štandartné");
         StringAssert.Contains(problem.Text, "0x04");
         StringAssert.Contains(problem.Solution, "68");
 
@@ -258,8 +259,8 @@ public class ElenFontChecksTests
 
         var problem = ElenFontChecks.Problems(scope).Single();
 
-        StringAssert.Contains(problem.Text, "ODJ");
-        StringAssert.Contains(problem.Text, "„Ciel“");
+        StringAssert.Contains(problem.Location, "ODJ");
+        StringAssert.Contains(problem.Location, "Ciel");
         StringAssert.Contains(problem.Text, "1)");
     }
 

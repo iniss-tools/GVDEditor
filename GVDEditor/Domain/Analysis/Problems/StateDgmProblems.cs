@@ -10,6 +10,15 @@ namespace GVDEditor.Domain.Analysis.Problems;
 /// </summary>
 internal sealed class StateDgmProblems(string dir, List<StateDgmDiagnostic> diagnostics, string? readError, AnalysisScope scope) : IProblem
 {
+    // prve zistenie, chyby pred upozorneniami - ostatne ukaze editor diagramu
+    private StateDgmDiagnostic First => diagnostics.OrderByDescending(d => d.IsError).First();
+
+    public string Code => readError is not null ? ProblemCodes.StateDgmUnreadable : ProblemCodes.StateDgmErrors;
+
+    public string Location => readError is not null || string.IsNullOrEmpty(First.Path)
+        ? Resources.Analyzer_Loc_StateDgm
+        : string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_StateDgmPath, First.Path);
+
     public string Text
     {
         get
@@ -18,9 +27,7 @@ internal sealed class StateDgmProblems(string dir, List<StateDgmDiagnostic> diag
                 return string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_StateDgmRead, readError);
 
             var errors = diagnostics.Count(d => d.IsError);
-            var first = diagnostics.OrderByDescending(d => d.IsError).First();
-            var where = string.IsNullOrEmpty(first.Path) ? first.Message : $"{first.Path}: {first.Message}";
-            return string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_StateDgmProblems, errors, diagnostics.Count - errors, where);
+            return string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_StateDgmProblems, First.Message, errors, diagnostics.Count - errors);
         }
     }
 

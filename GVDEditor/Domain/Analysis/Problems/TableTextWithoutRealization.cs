@@ -18,7 +18,11 @@ internal class TableTextWithoutRealization : IProblem
 
     private TableText TText { get; }
 
-    public string Text => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_TextNoRealization, TText.Key);
+    public string Code => ProblemCodes.TextWithoutRealization;
+
+    public string Location => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_ItemText, Resources.Analyzer_ItemText, TText.Key);
+
+    public string Text => Resources.Analyzer_TextNoRealization;
 
     public string Solution => Resources.Analyzer_TextNoRealization_Fix;
 

@@ -11,18 +11,21 @@ namespace GVDEditor.Domain.Analysis.Problems;
 /// </summary>
 internal sealed class ElenFontProblem(ElenFontFinding finding, AnalysisScope scope) : IProblem
 {
+    public string Code => ProblemCodes.ElenControlFont;
+
+    public string Location => finding.Source switch
+    {
+        ElenFontSource.FontList => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_ElenFont_Font, finding.Name),
+        ElenFontSource.Column => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_ElenFont_Column, finding.Name, finding.Detail),
+        ElenFontSource.TrainText => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_ElenFont_Text, finding.Name, finding.Detail),
+        _ => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_TabTabLine, finding.Name, finding.Detail)
+    };
+
     public string Text
     {
         get
         {
-            var where = finding.Source switch
-            {
-                ElenFontSource.FontList => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_ElenFont_Font, finding.Name),
-                ElenFontSource.Column => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_ElenFont_Column, finding.Name, finding.Detail),
-                ElenFontSource.TrainText => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_ElenFont_Text, finding.Name, finding.Detail),
-                _ => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_ElenFont_TabTab, finding.Name, finding.Detail)
-            };
-            var text = string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_ElenFont, where, finding.FontId,
+            var text = string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_ElenFont, finding.FontId,
                 (finding.FontId & 0xFF).ToString("X2", CultureInfo.InvariantCulture));
             return finding.Count > 1 ? text + " " + string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_More, finding.Count - 1) : text;
         }

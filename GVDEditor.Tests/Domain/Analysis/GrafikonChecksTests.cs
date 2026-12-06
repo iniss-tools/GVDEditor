@@ -102,7 +102,8 @@ public class GrafikonChecksTests
 
         Assert.HasCount(1, problems);
         Assert.AreEqual(ProblemType.Error, problems[0].ProblemType);
-        StringAssert.Contains(problems[0].Text, "3005");
+        Assert.AreEqual(ProblemCodes.InvalidTrain, problems[0].Code);
+        StringAssert.Contains(problems[0].Location, "3005");
     }
 
     [TestMethod]
@@ -142,8 +143,8 @@ public class GrafikonChecksTests
 
         var problems = GrafikonChecks.Settings(Scope(document)).Where(p => p.ProblemType == ProblemType.Error).ToList();
 
-        Assert.HasCount(2, problems.Where(p => p.Text.StartsWith("Fyzická tabuľa T1", StringComparison.Ordinal)).ToList());
-        Assert.IsTrue(problems.Any(p => p.Text.StartsWith("Logická tabuľa L1", StringComparison.Ordinal)));
+        Assert.HasCount(2, problems.Where(p => p.Location.StartsWith("fyzická tabuľa T1", StringComparison.Ordinal)).ToList());
+        Assert.IsTrue(problems.Any(p => p.Location.StartsWith("logická tabuľa L1", StringComparison.Ordinal)));
     }
 
     [TestMethod]

@@ -16,20 +16,24 @@ internal class UnusedTable : IProblem
 
     private ITable Table { get; }
 
-    public string Text
+    public string Code => ProblemCodes.UnusedTable;
+
+    public string Location
     {
         get
         {
-            var tabname = Table switch
+            var kind = Table switch
             {
-                TableCatalog => Resources.Analyzer_TableCatalog,
-                TablePhysical => Resources.Analyzer_TablePhysical,
-                TableLogical => Resources.Analyzer_TableLogical,
+                TableCatalog => Resources.Analyzer_ItemCatalog,
+                TablePhysical => Resources.Analyzer_ItemPhysical,
+                TableLogical => Resources.Analyzer_ItemLogical,
                 _ => ""
             };
-            return string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_TableUnused, tabname, Table.Key);
+            return string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_Item, kind, Table.Key);
         }
     }
+
+    public string Text => Resources.Analyzer_TableUnused;
 
     public string Solution => Resources.Analyzer_TableUnused_Fix;
 

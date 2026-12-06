@@ -46,15 +46,18 @@ internal sealed class SettingsItemProblems : IProblem
             : new SettingsItemProblems(kind, key, page, item, scope, check, found, errorType);
     }
 
+    public string Code => ProblemCodes.InvalidSetting;
+
+    public string Location =>
+        string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_Item, _kind, string.IsNullOrWhiteSpace(_key) ? Resources.Analyzer_NoKey : _key);
+
     public string Text
     {
         get
         {
             // texty stranky su odrazky zoznamu - v jednom riadku analyzy bez nich
             var all = _found.Errors.Concat(_found.Warnings).Select(m => m.TrimStart('•', ' ')).ToList();
-            var key = string.IsNullOrWhiteSpace(_key) ? Resources.Analyzer_NoKey : _key;
-            var text = string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_SettingsItem, _kind, key, all[0]);
-            return all.Count > 1 ? text + " " + string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_More, all.Count - 1) : text;
+            return all.Count > 1 ? all[0] + " " + string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_More, all.Count - 1) : all[0];
         }
     }
 

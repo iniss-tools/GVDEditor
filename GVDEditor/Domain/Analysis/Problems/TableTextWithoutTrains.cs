@@ -18,7 +18,11 @@ internal class TableTextWithoutTrains : IProblem
 
     private TableText TText { get; }
 
-    public string Text => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_TextNoTrains, TText.Key);
+    public string Code => ProblemCodes.TextWithoutTrains;
+
+    public string Location => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_ItemText, Resources.Analyzer_ItemText, TText.Key);
+
+    public string Text => Resources.Analyzer_TextNoTrains;
 
     public string Solution => Resources.Analyzer_TextNoTrains_Fix;
 

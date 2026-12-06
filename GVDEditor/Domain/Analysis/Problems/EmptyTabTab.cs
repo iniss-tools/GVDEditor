@@ -16,7 +16,11 @@ internal class EmptyTabTab : IProblem
 
     private TableTabTab TabTab { get; }
 
-    public string Text => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_TabTabEmpty, TabTab.Key);
+    public string Code => ProblemCodes.EmptyTabTab;
+
+    public string Location => string.Format(CultureInfo.CurrentCulture, Resources.Analyzer_Loc_TabTab, TabTab.Key);
+
+    public string Text => Resources.Analyzer_TabTabEmpty;
 
     public string Solution => Resources.Analyzer_TabTabEmpty_Fix;
 

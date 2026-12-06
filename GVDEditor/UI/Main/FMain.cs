@@ -114,6 +114,7 @@ internal partial class FMain : ExForm, IAnalyzerHost
 
         this.ApplyThemeAndFonts();
         AppDock.Restore(_dock, _ctx.Config.DockLayout);
+        _analysisView.Active = _analysisPanel.IsShown;
         UpdateCommandStates();
     }
 
@@ -195,7 +196,7 @@ internal partial class FMain : ExForm, IAnalyzerHost
     private void BindDocument()
     {
         // problemy aj porovnanie patria predchadzajucemu grafikonu (alebo jeho starsiemu stavu z disku)
-        _analysisView.Clear();
+        _analysisView.Reset();
         _compareView.Clear();
         Kolaj.DataSource = _ctx.Document.Tracks;
         Dopravca.DataSource = _ctx.Document.Operators;
