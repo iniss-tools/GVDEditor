@@ -62,7 +62,8 @@ public class StationSimulatorClientTests
     [TestMethod]
     public void Stanica_KluceJsonPodlaApiSimulatora()
     {
-        // ako PostAsJsonAsync (JsonSerializerDefaults.Web) - kluce cita server simulatora; jazyk ciel podla GVDEditora
+        // ako PostAsJsonAsync (JsonSerializerDefaults.Web) - kluce cita server simulatora; jazyk ciel podla GVDEditora;
+        // stanice INISS2 (station, stations) INISS 3.39 nema - null necha stanice simulatora tak, ako su
         var culture = CultureInfo.CurrentUICulture;
         string json;
         try
@@ -75,7 +76,7 @@ public class StationSimulatorClientTests
             CultureInfo.CurrentUICulture = culture;
         }
 
-        Assert.AreEqual("""{"lines":[{"number":3,"tableClass":4,"port":47003,"name":"Driver","transport":"tcp"}],"boards":[{"line":3,"address":5,"manufacturer":"ELEN16","name":"ODCH1","flaps":null,"flapRecords":1,"face":null,"lights":[],"audio":[]}],"logFolder":null,"xmlTables":[],"faceLanguage":"cs","facesForExisting":false}""", json);
+        Assert.AreEqual("""{"lines":[{"number":3,"tableClass":4,"port":47003,"name":"Driver","transport":"tcp"}],"boards":[{"line":3,"address":5,"manufacturer":"ELEN16","name":"ODCH1","flaps":null,"flapRecords":1,"face":null,"lights":[],"audio":[],"station":null}],"logFolder":null,"xmlTables":[],"faceLanguage":"cs","facesForExisting":false,"stations":null}""", json);
     }
 
     [TestMethod]
